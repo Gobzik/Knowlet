@@ -1,0 +1,39 @@
+build:
+  maxIssues: 10
+  weights:
+    complexity: 2
+    LongParameterList: 1
+    style: 1
+    comments: 1
+
+complexity:
+  CyclomaticComplexMethod:
+    threshold: 15
+  LongParameterList:
+    threshold: 6
+  TooManyFunctions:
+    threshold: 20
+
+style:
+  MagicNumber:
+    ignoreNumbers: ['-1', '0', '1', '2']
+  MaxLineLength:
+    maxLineLength: 120
+  NewLineAtEndOfFile:
+    enabled: true
+  PackageNaming:
+    pattern: '^[a-z]+(\.[a-z][a-z0-9]*)*$'
+  ClassNaming:
+    pattern: '^[A-Z][a-zA-Z0-9]*$'
+  FunctionNaming:
+    pattern: '^[a-z][a-zA-Z0-9]*$'
+  VariableNaming:
+    pattern: '^[a-z][a-zA-Z0-9]*$'
+
+potential-bugs:
+  UnusedPrivateMember:
+    ignoreOverridden: true
+
+performance:
+  SpreadOperator:
+    enabled: true
