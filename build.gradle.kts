@@ -105,6 +105,15 @@ tasks.withType<Test> {
     systemProperty("spring.profiles.active", "test")
 }
 
+// Process resources to replace version placeholder
+tasks.processResources {
+    filesMatching("**/application.yml") {
+        filter { line ->
+            line.replace("\${project.version}", project.version.toString())
+        }
+    }
+}
+
 // BootJar Configuration
 tasks.named<BootJar>("bootJar") {
     archiveFileName.set("${project.name}-${project.version}.jar")
