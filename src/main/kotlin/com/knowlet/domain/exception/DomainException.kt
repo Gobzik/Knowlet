@@ -7,3 +7,4 @@ open class DomainException(message: String) : RuntimeException(message)
 
 class EntityNotFoundException(message: String) : DomainException(message)
 class ValidationException(message: String) : DomainException(message)
+class InvalidDemoEntityDataException(message: String, errors: MutableList<String>) : DomainException(message)
