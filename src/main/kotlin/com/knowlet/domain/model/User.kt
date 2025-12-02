@@ -6,9 +6,6 @@ import java.util.*
 
 
 data class User(
-    val id: UUID = UUID.randomUUID(),
-    val createdAt: LocalDateTime = LocalDateTime.now(),
-    var deletedAt: LocalDateTime? = null
     val username: String,
     val firstName: String,
     val lastName: String,
@@ -16,7 +13,7 @@ data class User(
     val phone: String,
     val birthday: LocalDate,
     var lastSeen: LocalDateTime
-) {
+) : BaseEntity(id, createdAt, deletedAt) {
     // Method to check is active (not deleted)
     fun isActive(): Boolean = deletedAt == null
 
@@ -29,4 +26,3 @@ data class User(
     fun restore() {
         deletedAt = null
     }
-}

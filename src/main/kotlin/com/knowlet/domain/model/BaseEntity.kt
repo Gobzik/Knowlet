@@ -8,6 +8,6 @@ import java.util.*
  */
 abstract class BaseEntity(
     val id: UUID = UUID.randomUUID(),
-    val createdAt: LocalDateTime = LocalDateTime.now(),
-    val updatedAt: LocalDateTime = LocalDateTime.now()
-)
+    createdAt: LocalDateTime = LocalDateTime.now(),
+    deletedAt: LocalDateTime? = null
+) : BaseAuditEntity(createdAt, deletedAt)
