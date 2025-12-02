@@ -12,12 +12,6 @@ data class UserJpaEntity(
     @GeneratedValue(strategy = GenerationType.UUID)
     val id: UUID,
 
-    @Column(name = "created_at", nullable = false)
-    val createdAt: LocalDateTime,
-
-    @Column(name = "deleted_at")
-    var deletedAt: LocalDateTime? = null,
-
     @Column(name = "username", nullable = false, unique = true)
     val username: String,
 
@@ -38,4 +32,8 @@ data class UserJpaEntity(
 
     @Column(name = "last_seen", nullable = false)
     var lastSeen: LocalDateTime
-)
+
+    createdAt: LocalDateTime,
+    deletedAt: LocalDateTime? = null
+) : BaseAuditJpaEntity(createdAt, deletedAt)
+
