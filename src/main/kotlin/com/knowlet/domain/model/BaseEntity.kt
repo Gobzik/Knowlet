@@ -6,8 +6,8 @@ import java.util.*
 /**
  * Base entity with common fields for all domain entities
  */
-abstract class BaseEntity(
-    val id: UUID = UUID.randomUUID(),
-    createdAt: LocalDateTime = LocalDateTime.now(),
-    deletedAt: LocalDateTime? = null
+open class BaseEntity(
+    open val id: UUID = UUID.randomUUID(),
+    override val createdAt: LocalDateTime = LocalDateTime.now(),
+    override var deletedAt: LocalDateTime? = null
 ) : BaseAuditEntity(createdAt, deletedAt)

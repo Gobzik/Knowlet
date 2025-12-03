@@ -12,17 +12,10 @@ data class User(
     val email: String,
     val phone: String,
     val birthday: LocalDate,
-    var lastSeen: LocalDateTime
-) : BaseEntity(id, createdAt, deletedAt) {
-    // Method to check is active (not deleted)
-    fun isActive(): Boolean = deletedAt == null
+    var lastSeen: LocalDateTime,
 
-    // Method to soft deletion
-    fun softDelete() {
-        deletedAt = LocalDateTime.now()
-    }
+    override val id: UUID = UUID.randomUUID(),
+    override val createdAt: LocalDateTime = LocalDateTime.now(),
+    override var deletedAt: LocalDateTime? = null
 
-    // Method to restoring user
-    fun restore() {
-        deletedAt = null
-    }
+) : BaseEntity(id, createdAt, deletedAt)
