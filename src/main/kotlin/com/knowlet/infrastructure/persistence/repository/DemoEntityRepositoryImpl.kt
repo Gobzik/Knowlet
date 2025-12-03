@@ -32,4 +32,21 @@ class DemoEntityRepositoryImpl(
         return jpaRepository.existsByDemoPath(demoPath)
     }
 
+    override fun findAll(): List<DemoEntity> {
+        return jpaRepository.findAll().map { DemoEntityMapper.toDomain(it) }
+    }
+
+    override fun existsById(id: UUID): Boolean {
+        return jpaRepository.existsById(id)
+    }
+
+    override fun deleteById(id: UUID) {
+        return jpaRepository.deleteById(id)
+    }
+
+    override fun delete(demoEntity: DemoEntity) {
+        val jpaEntity = DemoEntityMapper.toJpa(demoEntity)
+        jpaRepository.delete(jpaEntity)
+    }
+
 }

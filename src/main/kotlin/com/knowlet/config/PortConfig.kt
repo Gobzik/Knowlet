@@ -17,8 +17,13 @@ class PortConfig {
         return object : DemoEntityRepositoryPort {
             override fun save(demoEntity: DemoEntity) = demoEntityRepository.save(demoEntity)
             override fun findById(id: UUID) = demoEntityRepository.findById(id)
+            override fun existsById(id: UUID) = demoEntityRepository.findById(id) != null
             override fun findByDemoPath(demoPath: String) = demoEntityRepository.findByDemoPath(demoPath)
             override fun existsByDemoPath(demoPath: String) = demoEntityRepository.existsByDemoPath(demoPath)
+            override fun findAll(): List<DemoEntity> = demoEntityRepository.findAll()
+            override fun update(demoEntity: DemoEntity): DemoEntity {
+                return demoEntityRepository.save(demoEntity)
+            }
         }
     }
 }
