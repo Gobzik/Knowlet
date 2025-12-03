@@ -31,9 +31,14 @@ data class UserJpaEntity(
     val birthday: LocalDate,
 
     @Column(name = "last_seen", nullable = false)
-    var lastSeen: LocalDateTime
+    var lastSeen: LocalDateTime,
 
-    createdAt: LocalDateTime,
-    deletedAt: LocalDateTime? = null
+    @Column(name = "created_at", nullable = false)
+    override var createdAt: LocalDateTime = LocalDateTime.now(),
+
+    @Column(name = "deleted_at")
+    override var deletedAt: LocalDateTime? = null
+
 ) : BaseAuditJpaEntity(createdAt, deletedAt)
+
 
