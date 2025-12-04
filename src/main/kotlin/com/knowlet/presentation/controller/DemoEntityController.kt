@@ -8,6 +8,7 @@ import com.knowlet.presentation.dto.CreateDemoEntityRequest
 import com.knowlet.presentation.dto.DemoEntityListResponse
 import com.knowlet.presentation.dto.DemoEntityResponse
 import com.knowlet.presentation.dto.UpdateDemoEntityAuthRequest
+import com.knowlet.presentation.mapper.DemoEntityMapper
 import jakarta.validation.Valid
 import org.springframework.http.HttpStatus
 import org.springframework.http.ResponseEntity
@@ -94,23 +95,24 @@ class DemoEntityController(
         @PathVariable id: UUID,
         @Valid @RequestBody request: UpdateDemoEntityAuthRequest
     ): ResponseEntity<DemoEntityResponse> {
-        val updatedEntity = (updateDemoEntityAuthIntegrationUseCase as? com.knowlet.application.service.UpdateDemoEntityAuthIntegrationService)
-            ?.updateAuthIntegration(id, request.authIntegrated, request.canInjectAuth)
-            ?: throw IllegalStateException("UpdateDemoEntityAuthIntegrationUseCase implementation not found")
 
-        val response = DemoEntityResponse.fromDomain(updatedEntity)
+        val command = request.toCommand(id)
+        val updatedEntity = updateDemoEntityAuthIntegrationUseCase.execute(command)
+        val response = DemoEntityMapper.toResponse(updatedEntity)
+
         return ResponseEntity.ok(response)
     }
 
     @GetMapping("/view-patchable")
     fun getViewPatchableDemoEntities(): ResponseEntity<List<DemoEntityResponse>> {
+
         val service = getDemoEntityUseCase as? GetDemoEntityService
             ?: throw IllegalStateException("GetDemoEntityUseCase implementation not found")
 
         val patchableEntities = service.getViewPatchable()
-        val reponses = patchableEntities.map { DemoEntityResponse.fromDomain(it) }
+        val responses = DemoEntityMapper.toResponseList(patchableEntities)
 
-        return ResponseEntity.ok(reponses)
+        return ResponseEntity.ok(responses)
     }
 
     @RequestMapping(
@@ -141,5 +143,35 @@ class DemoEntityController(
         return ResponseEntity
             .status(HttpStatus.NO_CONTENT)
             .build()
+    }
+
+    @GetMapping("/search")
+    fun searchDemoEntities(
+        @RequestParam(required = false) descriptionContains: String?,
+        @RequestParam(required = false) authIntegrated: Boolean?,
+        @RequestParam(required = false) canInjectAuth: Boolean?,
+        @RequestParam(defaultValue = "1") page: Int,
+        @RequestParam(defaultValue = "20") pageSize: Int
+    ): ResponseEntity<DemoEntityListResponse> {
+
+        val allEntities = getDemoEntityUseCase.getAll()
+
+        val filtered = allEntities.filter { entity ->
+            (descriptionContains == null || entity.description.contains(descriptionContains, ignoreCase = true)) &&
+                (authIntegrated == null || entity.authIntegrated == authIntegrated) &&
+                (canInjectAuth == null || entity.canInjectAuth == canInjectAuth)
+        }
+
+        val start = (page - 1) * pageSize
+        val end = minOf(start + pageSize, filtered.size)
+        val pageEntities = filtered.subList(start.coerceAtLeast(0), end)
+
+        val response = DemoEntityListResponse.fromDomain(
+            entities = pageEntities,
+            page = page,
+            pageSize = pageSize,
+        )
+
+        return ResponseEntity.ok(response)
     }
 }

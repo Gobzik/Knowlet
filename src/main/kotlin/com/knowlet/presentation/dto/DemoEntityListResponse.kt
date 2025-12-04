@@ -23,7 +23,12 @@ data class DemoEntityListResponse(
 
     companion object {
 
-        fun fromDomain(entities: List<DemoEntity>, page: Int = 1, pageSize: Int = 20): DemoEntityListResponse {
+        fun fromDomain(
+            entities: List<DemoEntity>,
+            page: Int = 1,
+            pageSize: Int = 20
+        ): DemoEntityListResponse {
+
             val responses = entities.map { DemoEntityResponse.fromDomain(it) }
 
             return DemoEntityListResponse(
