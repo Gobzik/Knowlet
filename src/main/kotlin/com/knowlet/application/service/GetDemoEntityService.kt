@@ -1,5 +1,6 @@
 package com.knowlet.application.service
 
+import com.knowlet.application.exception.DemoEntityNotFoundException
 import com.knowlet.application.port.input.GetDemoEntityUseCase
 import com.knowlet.application.port.output.DemoEntityRepositoryPort
 import com.knowlet.domain.model.DemoEntity

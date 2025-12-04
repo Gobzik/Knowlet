@@ -1,5 +1,7 @@
 package com.knowlet.application.service
 
+import com.knowlet.application.exception.DemoEntityNotFoundException
+import com.knowlet.application.exception.InvalidAuthConfigurationException
 import com.knowlet.application.port.input.UpdateDemoEntityAuthCommand
 import com.knowlet.application.port.input.UpdateDemoEntityAuthIntegrationUseCase
 import com.knowlet.application.port.output.DemoEntityRepositoryPort
@@ -33,24 +35,20 @@ class UpdateDemoEntityAuthIntegrationService(
     ) {
         if (existingEntity.canInjectAuth && !command.authIntegrated) {
             throw InvalidAuthConfigurationException(
-                message = "Cannot disable authIntegrated when canInjectAuth is already enabled for entity ${command.id}",
-                entityId = command.id.toString(),
-                authIntegrated = command.authIntegrated,
-                canInjectAuth = existingEntity.canInjectAuth
+                message = "Cannot disable authIntegrated when canInjectAuth is already enabled for entity ${command.id}"
             ) as Throwable
         }
     }
 
     fun enableAuthForAllEntities(): List<DemoEntity> {
-
-        val allEntities = DemoEntityRepositoryPort.findAll()
+        val allEntities = demoEntityRepositoryPort.findAll()
 
         return allEntities.map { entity ->
-            val updatedEntity = entity.updateAuthSettings(
+            val updatedEntity = entity.copy(
                 authIntegrated = true,
                 canInjectAuth = true
             )
-            demoEntityRepositoryPort.update(updatedEntity)
+            demoEntityRepositoryPort.save(updatedEntity)
         }
     }
 }
