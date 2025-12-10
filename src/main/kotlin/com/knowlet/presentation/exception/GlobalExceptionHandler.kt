@@ -13,10 +13,6 @@ import org.springframework.web.bind.annotation.RestControllerAdvice
 import org.springframework.web.context.request.WebRequest
 import org.springframework.web.servlet.NoHandlerFoundException
 
-/**
- * Global exception handler for the entire application
- * Handles all exceptions and converts them to appropriate HTTP responses
- */
 @RestControllerAdvice
 class GlobalExceptionHandler {
 
