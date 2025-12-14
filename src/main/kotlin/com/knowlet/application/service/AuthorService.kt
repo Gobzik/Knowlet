@@ -1,0 +1,25 @@
+package com.knowlet.application.service
+
+import com.knowlet.application.port.input.AuthorUseCase
+import com.knowlet.application.port.output.AuthorRepositoryPort
+import com.knowlet.domain.exception.DomainException
+import com.knowlet.domain.model.Author
+import org.springframework.stereotype.Service
+import java.util.UUID
+
+@Service
+class AuthorService(
+    private val authorRepository: AuthorRepositoryPort
+) : AuthorUseCase {
+    override fun createAuthor(userId: UUID): Author {
+        val author = Author(
+            id = UUID.randomUUID(),
+            userId = userId
+        )
+        return authorRepository.save(author)
+    }
+    override fun getAuthorById(id: UUID): Author {
+        return authorRepository.findById(id)
+            ?: throw DomainException("Author not found: $id")
+    }
+}
