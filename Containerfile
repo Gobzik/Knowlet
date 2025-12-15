@@ -13,9 +13,10 @@ ENV GRADLE_USER_HOME=${GRADLE_USER_HOME} \
     ORG_GRADLE_PROJECT_buildCacheEnabled=true
 
 COPY gradle gradle
-COPY gradlew .
+COPY gradlew gradlew
 COPY settings.gradle.kts build.gradle.kts gradle.properties ./
-RUN chmod +x gradlew
+
+RUN gradle wrapper
 
 RUN --mount=type=cache,target=${GRADLE_USER_HOME} \
     ./gradlew --no-daemon --no-parallel dependencies || true
@@ -39,34 +40,26 @@ RUN mkdir -p ${APP_HOME}/dist \
 # Stage 2: Runtime
 FROM docker.io/eclipse-temurin:21-jre-jammy AS runtime
 
-ARG USER_ID=1000
-ARG GROUP_ID=1000
-ARG APP_HOME=/app
-ARG JAR_NAME=app.jar
-
-ENV APP_HOME=${APP_HOME} \
-    JAR_NAME=${JAR_NAME}
-
 LABEL org.opencontainers.image.title="KnowletBackend" \
       org.opencontainers.image.description="KnowletBackend application" \
       org.opencontainers.image.authors="Knowlet team"
 
-WORKDIR ${APP_HOME}
+WORKDIR /app
 
-RUN groupadd -g ${GROUP_ID} app \
-    && useradd -u ${USER_ID} -g app -s /usr/sbin/nologin -M app
+RUN groupadd -g 1000 app \
+    && useradd -u 1000 -g app -s /usr/sbin/nologin -M app
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends ca-certificates curl \
     && rm -rf /var/lib/apt/lists/*
 
-COPY --from=builder --chown=app:app /workspace/dist/${JAR_NAME} ${APP_HOME}/${JAR_NAME}
+COPY --from=builder --chown=app:app /workspace/dist/app.jar /app/app.jar
 
 USER app
 
 ENV JAVA_OPTS="-Xms256m -Xmx512m -XX:+UseG1GC" \
     SERVER_PORT=8080 \
-    PATH="${APP_HOME}:$PATH"
+    PATH="/app:$PATH"
 
 EXPOSE 8080
 
@@ -75,4 +68,4 @@ HEALTHCHECK --interval=30s --timeout=3s --start-period=30s --retries=3 \
 
 STOPSIGNAL SIGTERM
 
-ENTRYPOINT ["sh", "-c", "exec java $JAVA_OPTS -Dserver.port=${SERVER_PORT} -jar ${APP_HOME}/${JAR_NAME}"]
+ENTRYPOINT ["sh", "-c", "exec java $JAVA_OPTS -Dserver.port=${SERVER_PORT} -jar /app/app.jar"]
