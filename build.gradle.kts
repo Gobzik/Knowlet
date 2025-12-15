@@ -197,9 +197,6 @@ tasks.check {
     dependsOn(tasks.jacocoTestReport)
 }
 
-// Build Optimization
-// Incremental compilation is enabled by default for Kotlin
-
 // Clean Task
 tasks.named("clean") {
     doLast {
