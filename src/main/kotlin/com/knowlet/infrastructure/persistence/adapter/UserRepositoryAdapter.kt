@@ -35,10 +35,4 @@ class UserRepositoryAdapter(
     override fun findByEmail(email: String): User? {
         return jpaRepository.findByEmail(email)?.let { mapper.toDomain(it) }
     }
-
-    // We use a soft delete
-//    override fun deleteById(id: UUID) {
-//        jpaRepository.deleteById(id)
-//    }
 }
-

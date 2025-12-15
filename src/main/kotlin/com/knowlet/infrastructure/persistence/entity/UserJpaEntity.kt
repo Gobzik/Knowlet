@@ -40,5 +40,3 @@ data class UserJpaEntity(
     override var deletedAt: LocalDateTime? = null
 
 ) : BaseAuditJpaEntity(createdAt, deletedAt)
-
-

@@ -9,5 +9,4 @@ interface UserRepositoryPort {
     fun findAll(): List<User>
     fun findByUsername(username: String): User?
     fun findByEmail(email: String): User?
-//    fun deleteById(id: UUID)
 }

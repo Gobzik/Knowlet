@@ -45,7 +45,6 @@ class UserService(
     }
 
     override fun deleteUser(id: UUID) {
-        // Implementing a soft delete by updating the deletedAt field
         val user = userRepository.findById(id) ?: throw NoSuchElementException("User with ID $id not found")
 
         if (user.isActive()) {
@@ -57,7 +56,6 @@ class UserService(
     }
 
     override fun getAllUsers(): List<User> {
-        // Only return active users
         return userRepository.findAll().filter { it.isActive() }
     }
 }

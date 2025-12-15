@@ -1,9 +1,9 @@
 package com.knowlet.domain.model
 
+import com.knowlet.common.util.IdGenerator
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.util.*
-
 
 data class User(
     val username: String,
@@ -14,7 +14,7 @@ data class User(
     val birthday: LocalDate,
     var lastSeen: LocalDateTime,
 
-    override val id: UUID = UUID.randomUUID(),
+    override val id: UUID = IdGenerator.generateUUID(),
     override val createdAt: LocalDateTime = LocalDateTime.now(),
     override var deletedAt: LocalDateTime? = null
 
