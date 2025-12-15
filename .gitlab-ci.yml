@@ -1,5 +1,6 @@
 stages:
   - build
+  - lint
   - test
   - sast
   - tag
@@ -48,6 +49,27 @@ cache:
     BUILDAH_ISOLATION: chroot
   before_script:
     - buildah login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" $CI_REGISTRY
+
+.gradle-image: &gradle-image
+  image: docker.io/gradle:8.14-jdk21
+  variables:
+    GRADLE_USER_HOME: "$CI_PROJECT_DIR/.gradle"
+  cache:
+    key: "gradle-${CI_COMMIT_REF_SLUG}"
+    paths:
+      - .gradle/
+      - build/
+    policy: pull-push
+
+.gradle-job: &gradle-job
+  <<: *gradle-image
+  before_script:
+    - chmod +x ./gradlew || true
+  artifacts:
+    when: always
+    expire_in: 1 week
+    paths:
+      - build/
 
 .trivy-fs-template: &trivy-fs-scan
   image:
@@ -189,6 +211,35 @@ build-backend:
     IMAGE_NAME: $BASE_IMAGE_NAME/backend
     CONTAINERFILE: Containerfile
     BUILDTARGET: runtime
+
+lint:
+  <<: *gradle-job
+  stage: lint
+  script:
+    - ./gradlew --no-daemon ktlintCheck detekt
+  allow_failure: true
+  rules:
+    - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+unit-tests:
+  <<: *gradle-job
+  stage: test
+  script:
+    - ./gradlew --no-daemon test jacocoTestReport
+  allow_failure: true
+  artifacts:
+    reports:
+      junit: build/test-results/test
+    paths:
+      - build/test-results/
+      - build/reports/jacoco/
+    expire_in: 1 week
+    when: always
+  coverage: '/TOTAL.*?\s+([0-9]{1,3}\.\d+)%/'
+  rules:
+    - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
 
 # test:
 #   <<: *docker-job
