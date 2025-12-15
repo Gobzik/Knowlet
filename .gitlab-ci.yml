@@ -65,6 +65,7 @@ cache:
   <<: *gradle-image
   before_script:
     - chmod +x ./gradlew || true
+    - gradle wrapper
   artifacts:
     when: always
     expire_in: 1 week
