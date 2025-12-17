@@ -14,6 +14,9 @@ class PublicationJpaEntity(
     @Column(columnDefinition = "BINARY(16)")
     val id: UUID,
 
+    @Column(name = "name")
+    val name: String,
+
     @Column(name = "description", columnDefinition = "TEXT", )
     val description: String,
 

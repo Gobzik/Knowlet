@@ -6,6 +6,7 @@ import java.util.UUID
 
 class PublicationEntity(
     val id : UUID,
+    val name : String,
     val createdAt: LocalDateTime = LocalDateTime.now(),
     val deletedAt: LocalDateTime? = null,
     val description: String,

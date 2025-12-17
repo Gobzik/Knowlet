@@ -22,6 +22,7 @@ class PublicationEntityFactory {
                 id = UUID.randomUUID(),
                 createdAt = LocalDateTime.now(),
                 deletedAt = null,
+                name = name,
             )
         }
 

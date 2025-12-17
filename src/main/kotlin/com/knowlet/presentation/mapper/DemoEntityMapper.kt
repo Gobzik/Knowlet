@@ -3,6 +3,7 @@ package com.knowlet.presentation.mapper
 import com.knowlet.domain.model.DemoEntity
 import com.knowlet.presentation.dto.DemoEntityResponse
 import java.time.Instant
+import java.util.UUID
 
 object DemoEntityMapper {
 
@@ -25,7 +26,7 @@ object DemoEntityMapper {
         return demoEntities.map { toResponse(it) }
     }
 
-    private fun generateLinks(entityId: java.util.UUID): Map<String, DemoEntityResponse.Link> {
+    private fun generateLinks(entityId: UUID): Map<String, DemoEntityResponse.Link> {
         return mapOf(
             "self" to DemoEntityResponse.Link(
                 href = "/api/v1/demo-entities/$entityId",

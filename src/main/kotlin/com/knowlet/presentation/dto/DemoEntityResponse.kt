@@ -7,34 +7,34 @@ import java.util.UUID
 
 data class DemoEntityResponse(
 
-    @JsonProperty("id")
+    @param:JsonProperty("id")
     val id: UUID,
 
-    @JsonProperty("description")
+    @param:JsonProperty("description")
     val description: String,
 
-    @JsonProperty("long_description")
+    @param:JsonProperty("long_description")
     val longDescription: String,
 
-    @JsonProperty("demo_path")
+    @param:JsonProperty("demo_path")
     val demoPath: String,
 
-    @JsonProperty("auth_integrated")
+    @param:JsonProperty("auth_integrated")
     val authIntegrated: Boolean,
 
-    @JsonProperty("can_inject_auth")
+    @param:JsonProperty("can_inject_auth")
     val canInjectAuth: Boolean,
 
-    @JsonProperty("can_patch_view")
+    @param:JsonProperty("can_patch_view")
     val canPatchView: Boolean,
 
-    @JsonProperty("is_ready_for_integration")
+    @param:JsonProperty("is_ready_for_integration")
     val isReadyForIntegration: Boolean,
 
-    @JsonProperty("created_at")
+    @param:JsonProperty("created_at")
     val createdAt: String,
 
-    @JsonProperty("_links")
+    @param:JsonProperty("_links")
     val links: Map<String, Link> = emptyMap()
 ) {
     data class Link(

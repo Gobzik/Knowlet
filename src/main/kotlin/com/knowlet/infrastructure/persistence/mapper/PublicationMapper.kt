@@ -1,8 +1,6 @@
 package com.knowlet.infrastructure.persistence.mapper
 
-import com.knowlet.domain.model.DemoEntity
 import com.knowlet.domain.model.PublicationEntity
-import com.knowlet.infrastructure.persistence.entity.DemoJpaEntity
 import com.knowlet.infrastructure.persistence.entity.PublicationJpaEntity
 
 object PublicationMapper {
@@ -14,6 +12,7 @@ object PublicationMapper {
             description = jpaEntity.description,
             demoId = jpaEntity.demoId,
             authorId = jpaEntity.authorId,
+            name = jpaEntity.name,
         )
     }
 
@@ -25,6 +24,7 @@ object PublicationMapper {
             description = domainEntity.description,
             demoId = domainEntity.demoId,
             authorId = domainEntity.authorId,
+            name = domainEntity.name,
         )
     }
 }

@@ -8,12 +8,12 @@ import java.util.UUID
 data class UpdateDemoEntityAuthRequest(
 
     @field:NotNull(message = "auth_integrated is required")
-    @JsonProperty("auth_integrated")
-    val authIntegrated: Boolean,
+    @param:JsonProperty("auth_integrated")
+    var authIntegrated: Boolean,
 
     @field:NotNull(message = "can_inject_auth is required")
-    @JsonProperty("can_inject_auth")
-    val canInjectAuth: Boolean,
+    @param:JsonProperty("can_inject_auth")
+    var canInjectAuth: Boolean,
 ) {
     fun toCommand(id: UUID): UpdateDemoEntityAuthCommand {
         return UpdateDemoEntityAuthCommand(
