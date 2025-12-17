@@ -1,6 +1,8 @@
 package com.knowlet.presentation.controller
 
 import com.knowlet.application.port.input.CreatePublicationUseCase
+import com.knowlet.application.port.input.DeletePublicationCommand
+import com.knowlet.application.port.input.DeletePublicationUseCase
 import com.knowlet.application.port.input.GetPublicationUseCase
 import com.knowlet.presentation.dto.CreatePublicationRequest
 import com.knowlet.presentation.dto.PublicationListResponse
@@ -26,6 +28,7 @@ import java.util.UUID
 class PublicationController(
     private val createPublicationUseCase: CreatePublicationUseCase,
     private val getPublicationUseCase: GetPublicationUseCase,
+    private val deletePublicationUseCase: DeletePublicationUseCase,
 ) {
 
     @PostMapping
@@ -96,8 +99,7 @@ class PublicationController(
     fun deletePublication(
         @PathVariable id: UUID
     ): ResponseEntity<Void> {
-        // TODO: Реализовать DeleteDemoEntityUseCase
-        // deleteDemoEntityUseCase.execute(DeleteDemoEntityCommand(id))
+        deletePublicationUseCase.deletePublication(DeletePublicationCommand(id))
 
         return ResponseEntity
             .status(HttpStatus.NO_CONTENT)

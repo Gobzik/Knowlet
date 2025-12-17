@@ -4,7 +4,6 @@ import com.knowlet.domain.model.DemoEntity
 import com.knowlet.domain.model.PublicationEntity
 import com.knowlet.domain.model.PublicationEntityRepository
 import com.knowlet.infrastructure.persistence.mapper.PublicationMapper
-import org.springframework.data.repository.findByIdOrNull
 import org.springframework.stereotype.Component
 import java.util.UUID
 

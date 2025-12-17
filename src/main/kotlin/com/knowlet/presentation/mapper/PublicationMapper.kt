@@ -27,17 +27,17 @@ object PublicationMapper {
             "self" to PublicationResponse.Link(
                 href = "/api/v1/publication-entities/$entityId",
                 method = "GET",
-                rel = "self"
+                rel = "self",
             ),
             "update" to PublicationResponse.Link(
                 href = "/api/v1/publication-entities/$entityId",
                 method = "PUT",
-                rel = "update"
+                rel = "update",
             ),
             "delete" to PublicationResponse.Link(
                 href = "/api/v1/publication-entities/$entityId",
                 method = "DELETE",
-                rel = "delete"
+                rel = "delete",
             )
         )
     }
