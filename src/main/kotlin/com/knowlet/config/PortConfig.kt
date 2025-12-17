@@ -24,6 +24,9 @@ class PortConfig {
             override fun update(demoEntity: DemoEntity): DemoEntity {
                 return demoEntityRepository.save(demoEntity)
             }
+            override fun deleteById(id: UUID) {
+                TODO()
+            }
         }
     }
 }
