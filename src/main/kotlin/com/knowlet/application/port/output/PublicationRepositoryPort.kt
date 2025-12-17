@@ -1,10 +1,8 @@
 package com.knowlet.application.port.output
 
 import com.knowlet.domain.model.PublicationEntity
-import org.springframework.stereotype.Component
 import java.util.UUID
 
-@Component
 interface PublicationRepositoryPort {
     fun save(publication: PublicationEntity): PublicationEntity
 

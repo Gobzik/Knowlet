@@ -3,10 +3,10 @@ package com.knowlet.infrastructure.persistence.repository
 import com.knowlet.domain.model.PublicationEntity
 import com.knowlet.domain.model.PublicationEntityRepository
 import com.knowlet.infrastructure.persistence.mapper.PublicationMapper
-import org.springframework.stereotype.Component
+import org.springframework.stereotype.Repository
 import java.util.UUID
 
-@Component
+@Repository
 class PublicationEntityRepositoryImpl(
     private val jpaRepository: PublicationEntityJpaRepository,
 ) : PublicationEntityRepository {
@@ -28,5 +28,18 @@ class PublicationEntityRepositoryImpl(
 
     override fun deleteById(id: UUID) {
         jpaRepository.deleteById(id)
+    }
+
+    override fun update(publication: PublicationEntity): PublicationEntity {
+        return save(publication)
+    }
+
+    override fun findByAuthorId(authorId: UUID): List<PublicationEntity> {
+        return jpaRepository.findByAuthorId(authorId)
+            .map { PublicationMapper.toDomain(it) }
+    }
+
+    override fun existsByDemoId(demoId: UUID): Boolean {
+        return jpaRepository.existsByDemoId(demoId)
     }
 }

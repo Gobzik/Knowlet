@@ -5,11 +5,13 @@ import com.knowlet.domain.model.DemoEntity
 import com.knowlet.domain.model.DemoEntityRepository
 import org.springframework.context.annotation.Bean
 import org.springframework.context.annotation.Configuration
+import org.springframework.context.annotation.Primary
 import java.util.UUID
 
 @Configuration
 class PortConfig {
     @Bean
+    @Primary
     fun demoEntityRepositoryPort(demoEntityRepository: DemoEntityRepository): DemoEntityRepositoryPort =
         object : DemoEntityRepositoryPort {
             override fun save(demoEntity: DemoEntity) = demoEntityRepository.save(demoEntity)

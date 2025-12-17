@@ -12,4 +12,7 @@ interface PublicationEntityRepository {
     fun existsById(id: UUID): Boolean
 
     fun deleteById(id: UUID)
+    fun update(publication: PublicationEntity): PublicationEntity
+    fun findByAuthorId(authorId: UUID): List<PublicationEntity>
+    fun existsByDemoId(demoId: UUID): Boolean
 }
