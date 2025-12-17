@@ -4,8 +4,8 @@ import com.knowlet.domain.model.PublicationEntity
 import com.knowlet.infrastructure.persistence.entity.PublicationJpaEntity
 
 object PublicationMapper {
-    fun toDomain(jpaEntity: PublicationJpaEntity): PublicationEntity {
-        return PublicationEntity(
+    fun toDomain(jpaEntity: PublicationJpaEntity): PublicationEntity =
+        PublicationEntity(
             id = jpaEntity.id,
             createdAt = jpaEntity.createdAt,
             deletedAt = jpaEntity.deletedAt,
@@ -14,10 +14,9 @@ object PublicationMapper {
             authorId = jpaEntity.authorId,
             name = jpaEntity.name,
         )
-    }
 
-    fun toJpa(domainEntity: PublicationEntity): PublicationJpaEntity {
-        return PublicationJpaEntity(
+    fun toJpa(domainEntity: PublicationEntity): PublicationJpaEntity =
+        PublicationJpaEntity(
             id = domainEntity.id,
             createdAt = domainEntity.createdAt,
             deletedAt = domainEntity.deletedAt,
@@ -26,5 +25,4 @@ object PublicationMapper {
             authorId = domainEntity.authorId,
             name = domainEntity.name,
         )
-    }
 }

@@ -9,22 +9,21 @@ import com.knowlet.domain.service.PublicationEntityFactory
 import jakarta.transaction.Transactional
 import org.springframework.stereotype.Service
 
-
 @Service
 @Transactional
 class CreatePublicationService(
-    private val publicationRepositoryPort: PublicationRepositoryPort
-): CreatePublicationUseCase {
+    private val publicationRepositoryPort: PublicationRepositoryPort,
+) : CreatePublicationUseCase {
     override fun createPublication(command: CreatePublicationCommand): PublicationEntity {
         validateBusinessRules(command)
 
-        val publicationEntity = PublicationEntityFactory.create(
-            name = command.name,
-            description = command.description,
-            authorId = command.authorId,
-            demoId = command.demoId,
-
-        )
+        val publicationEntity =
+            PublicationEntityFactory.create(
+                name = command.name,
+                description = command.description,
+                authorId = command.authorId,
+                demoId = command.demoId,
+            )
 
         return publicationRepositoryPort.save(publicationEntity)
     }
@@ -34,7 +33,7 @@ class CreatePublicationService(
 
         if (exists) {
             throw PublicationAlreadyExistsException(
-                "Publication with demo '${command.demoId}' already exists"
+                "Publication with demo '${command.demoId}' already exists",
             )
         }
     }

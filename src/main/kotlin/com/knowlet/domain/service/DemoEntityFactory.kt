@@ -28,7 +28,7 @@ class DemoEntityFactory {
         private fun validate(
             description: String,
             longDescription: String,
-            demoPath: String
+            demoPath: String,
         ) {
             val errors = mutableListOf<String>()
 
@@ -59,7 +59,7 @@ class DemoEntityFactory {
             if (errors.isNotEmpty()) {
                 throw InvalidDemoEntityDataException(
                     message = "Invalid demo entity data",
-                    errors = errors
+                    errors = errors,
                 )
             }
         }
@@ -71,9 +71,8 @@ class DemoEntityFactory {
             demoPath: String,
             authIntegrated: Boolean = false,
             canInjectAuth: Boolean = false,
-            ): DemoEntity {
-
-            return DemoEntity(
+        ): DemoEntity =
+            DemoEntity(
                 id = id,
                 description = description,
                 longDescription = longDescription,
@@ -81,6 +80,5 @@ class DemoEntityFactory {
                 authIntegrated = authIntegrated,
                 canInjectAuth = canInjectAuth,
             )
-        }
     }
 }

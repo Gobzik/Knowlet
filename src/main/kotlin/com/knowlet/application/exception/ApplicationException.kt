@@ -1,6 +1,8 @@
 package com.knowlet.application.exception
 
-open class ApplicationException(message: String) : RuntimeException(message)
+open class ApplicationException(
+    message: String,
+) : RuntimeException(message)
 
 /*
 * 4 группы критериев

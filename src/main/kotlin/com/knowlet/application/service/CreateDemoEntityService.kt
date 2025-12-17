@@ -12,18 +12,19 @@ import org.springframework.stereotype.Service
 @Service
 @Transactional
 class CreateDemoEntityService(
-    private val demoEntityRepositoryPort: DemoEntityRepositoryPort
-): CreateDemoEntityUseCase {
+    private val demoEntityRepositoryPort: DemoEntityRepositoryPort,
+) : CreateDemoEntityUseCase {
     override fun createDemoEntity(command: CreateDemoEntityCommand): DemoEntity {
         validateBusinessRules(command)
 
-        val demoEntity = DemoEntityFactory.create(
-            description = command.description,
-            longDescription = command.longDescription,
-            demoPath = command.demoPath,
-            authIntegrated = command.authIntegrated,
-            canInjectAuth = command.canInjectAuth,
-        )
+        val demoEntity =
+            DemoEntityFactory.create(
+                description = command.description,
+                longDescription = command.longDescription,
+                demoPath = command.demoPath,
+                authIntegrated = command.authIntegrated,
+                canInjectAuth = command.canInjectAuth,
+            )
 
         return demoEntityRepositoryPort.save(demoEntity)
     }
@@ -33,7 +34,7 @@ class CreateDemoEntityService(
 
         if (exists) {
             throw DemoEntityAlreadyExistsException(
-                "Demo entity with path '${command.demoPath}' already exists"
+                "Demo entity with path '${command.demoPath}' already exists",
             )
         }
     }

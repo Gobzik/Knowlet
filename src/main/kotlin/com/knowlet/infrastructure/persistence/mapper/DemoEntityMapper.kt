@@ -4,8 +4,8 @@ import com.knowlet.domain.model.DemoEntity
 import com.knowlet.infrastructure.persistence.entity.DemoJpaEntity
 
 object DemoEntityMapper {
-    fun toDomain(jpaEntity: DemoJpaEntity): DemoEntity {
-        return DemoEntity(
+    fun toDomain(jpaEntity: DemoJpaEntity): DemoEntity =
+        DemoEntity(
             id = jpaEntity.id,
             description = jpaEntity.description,
             longDescription = jpaEntity.longDescription,
@@ -13,10 +13,9 @@ object DemoEntityMapper {
             authIntegrated = jpaEntity.authIntegrated,
             canInjectAuth = jpaEntity.canInjectAuth,
         )
-    }
 
-    fun toJpa(domainEntity: DemoEntity): DemoJpaEntity {
-        return DemoJpaEntity(
+    fun toJpa(domainEntity: DemoEntity): DemoJpaEntity =
+        DemoJpaEntity(
             id = domainEntity.id,
             description = domainEntity.description,
             longDescription = domainEntity.longDescription,
@@ -24,5 +23,4 @@ object DemoEntityMapper {
             authIntegrated = domainEntity.authIntegrated,
             canInjectAuth = domainEntity.canInjectAuth,
         )
-    }
 }

@@ -8,26 +8,19 @@ import org.springframework.stereotype.Service
 import org.springframework.transaction.annotation.Transactional
 import java.util.UUID
 
-
 @Service
 @Transactional(readOnly = true)
 class GetPublicationService(
-    private val publicationRepositoryPort: PublicationRepositoryPort
-): GetPublicationUseCase {
-    override fun getById(id: UUID): PublicationEntity? {
-        return publicationRepositoryPort.findById(id)
+    private val publicationRepositoryPort: PublicationRepositoryPort,
+) : GetPublicationUseCase {
+    override fun getById(id: UUID): PublicationEntity? =
+        publicationRepositoryPort.findById(id)
             ?: throw PublicationNotFoundException("Publication with id $id not found")
-    }
 
-    override fun getAll(): List<PublicationEntity> {
-        return publicationRepositoryPort.findAll()
-    }
+    override fun getAll(): List<PublicationEntity> = publicationRepositoryPort.findAll()
 
-    override fun existsById(id: UUID): Boolean {
-        return publicationRepositoryPort.existsById(id)
-    }
+    override fun existsById(id: UUID): Boolean = publicationRepositoryPort.existsById(id)
 
-    override fun getByAuthorId(authorId: UUID): List<PublicationEntity> {
-        return publicationRepositoryPort.findByAuthorId(authorId)
-    }
+    override fun getByAuthorId(authorId: UUID): List<PublicationEntity> =
+        publicationRepositoryPort.findByAuthorId(authorId)
 }

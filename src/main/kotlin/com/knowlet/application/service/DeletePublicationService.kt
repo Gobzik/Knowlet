@@ -10,8 +10,8 @@ import org.springframework.transaction.annotation.Transactional
 @Service
 @Transactional
 class DeletePublicationService(
-    private val publicationRepositoryPort: PublicationRepositoryPort
-): DeletePublicationUseCase {
+    private val publicationRepositoryPort: PublicationRepositoryPort,
+) : DeletePublicationUseCase {
     override fun deletePublication(command: DeletePublicationCommand) {
         val publicationId = command.id
         val exists = publicationRepositoryPort.existsById(publicationId)
@@ -22,5 +22,4 @@ class DeletePublicationService(
 
         publicationRepositoryPort.deleteById(publicationId)
     }
-
 }

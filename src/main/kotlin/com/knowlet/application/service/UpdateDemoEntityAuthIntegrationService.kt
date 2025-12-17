@@ -12,30 +12,33 @@ import org.springframework.stereotype.Service
 @Service
 @Transactional
 class UpdateDemoEntityAuthIntegrationService(
-    private val demoEntityRepositoryPort: DemoEntityRepositoryPort
-): UpdateDemoEntityAuthIntegrationUseCase {
-
+    private val demoEntityRepositoryPort: DemoEntityRepositoryPort,
+) : UpdateDemoEntityAuthIntegrationUseCase {
     override fun execute(command: UpdateDemoEntityAuthCommand): DemoEntity {
-        val existingEntity = demoEntityRepositoryPort.findById(command.id)
-            ?: throw DemoEntityNotFoundException.byId(command.id)
+        val existingEntity =
+            demoEntityRepositoryPort.findById(command.id)
+                ?: throw DemoEntityNotFoundException.byId(command.id)
 
         validateBusinessRules(existingEntity, command)
 
-        val updatedEntity = existingEntity.updateAuthSettings(
-            authIntegrated = command.authIntegrated,
-            canInjectAuth = command.canInjectAuth,
-        )
+        val updatedEntity =
+            existingEntity.updateAuthSettings(
+                authIntegrated = command.authIntegrated,
+                canInjectAuth = command.canInjectAuth,
+            )
 
         return demoEntityRepositoryPort.update(updatedEntity)
     }
 
     private fun validateBusinessRules(
         existingEntity: DemoEntity,
-        command: UpdateDemoEntityAuthCommand
+        command: UpdateDemoEntityAuthCommand,
     ) {
         if (existingEntity.canInjectAuth && !command.authIntegrated) {
             throw InvalidAuthConfigurationException(
-                message = "Cannot disable authIntegrated when canInjectAuth is already enabled for entity ${command.id}"
+                message =
+                    "Cannot disable authIntegrated when canInjectAuth" +
+                        " is already enabled for entity ${command.id}",
             ) as Throwable
         }
     }
@@ -44,10 +47,11 @@ class UpdateDemoEntityAuthIntegrationService(
         val allEntities = demoEntityRepositoryPort.findAll()
 
         return allEntities.map { entity ->
-            val updatedEntity = entity.copy(
-                authIntegrated = true,
-                canInjectAuth = true
-            )
+            val updatedEntity =
+                entity.copy(
+                    authIntegrated = true,
+                    canInjectAuth = true,
+                )
             demoEntityRepositoryPort.save(updatedEntity)
         }
     }

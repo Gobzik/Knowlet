@@ -22,7 +22,6 @@ import org.springframework.web.bind.annotation.ResponseStatus
 import org.springframework.web.bind.annotation.RestController
 import java.util.UUID
 
-
 @RestController
 @RequestMapping("api/v1/publication-entities")
 class PublicationController(
@@ -30,12 +29,11 @@ class PublicationController(
     private val getPublicationUseCase: GetPublicationUseCase,
     private val deletePublicationUseCase: DeletePublicationUseCase,
 ) {
-
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     fun createPublication(
         @Valid @RequestBody request: CreatePublicationRequest,
-        ): ResponseEntity<PublicationResponse> {
+    ): ResponseEntity<PublicationResponse> {
         val command = request.toCommand()
         val publicationEntity = createPublicationUseCase.createPublication(command)
         val response = PublicationResponse.fromDomain(publicationEntity)
@@ -48,11 +46,11 @@ class PublicationController(
 
     @GetMapping("/{id}")
     fun getPublicationById(
-        @PathVariable id: UUID
+        @PathVariable id: UUID,
     ): ResponseEntity<PublicationResponse> {
-
-        val publicationEntity = getPublicationUseCase.getById(id)
-            ?: return ResponseEntity.notFound().build()
+        val publicationEntity =
+            getPublicationUseCase.getById(id)
+                ?: return ResponseEntity.notFound().build()
         val response = PublicationResponse.fromDomain(publicationEntity)
 
         return ResponseEntity.ok(response)
@@ -69,11 +67,12 @@ class PublicationController(
         val end = minOf(start + pageSize, allEntities.size)
         val pageEntities = allEntities.subList(start.coerceAtLeast(0), end)
 
-        val response = PublicationListResponse.fromDomain(
-            entities = pageEntities,
-            page = page,
-            pageSize = pageSize,
-        )
+        val response =
+            PublicationListResponse.fromDomain(
+                entities = pageEntities,
+                page = page,
+                pageSize = pageSize,
+            )
 
         return ResponseEntity.ok(response)
     }
@@ -83,7 +82,7 @@ class PublicationController(
         value = ["/{id}"],
     )
     fun checkPublicationExists(
-        @PathVariable id: UUID
+        @PathVariable id: UUID,
     ): ResponseEntity<Void> {
         val exists = getPublicationUseCase.existsById(id)
 
@@ -97,7 +96,7 @@ class PublicationController(
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     fun deletePublication(
-        @PathVariable id: UUID
+        @PathVariable id: UUID,
     ): ResponseEntity<Void> {
         deletePublicationUseCase.deletePublication(DeletePublicationCommand(id))
 
@@ -111,25 +110,26 @@ class PublicationController(
         @RequestParam(required = false) descriptionContains: String,
         @RequestParam(required = false) author: UUID?,
         @RequestParam(defaultValue = "1") page: Int,
-        @RequestParam(defaultValue = "20") pageSize: Int
+        @RequestParam(defaultValue = "20") pageSize: Int,
     ): ResponseEntity<PublicationListResponse> {
-
         val allEntities = getPublicationUseCase.getAll()
 
-        val filtered = allEntities.filter { entity ->
-            (entity.description.contains(other = descriptionContains, ignoreCase = true)) &&
-                (author == null || entity.authorId == author)
-        }
+        val filtered =
+            allEntities.filter { entity ->
+                (entity.description.contains(other = descriptionContains, ignoreCase = true)) &&
+                    (author == null || entity.authorId == author)
+            }
 
         val start = (page - 1) * pageSize
         val end = minOf(start + pageSize, filtered.size)
         val pageEntities = filtered.subList(start.coerceAtLeast(minimumValue = 0), end)
 
-        val response = PublicationListResponse.fromDomain(
-            entities = pageEntities,
-            page = page,
-            pageSize = pageSize,
-        )
+        val response =
+            PublicationListResponse.fromDomain(
+                entities = pageEntities,
+                page = page,
+                pageSize = pageSize,
+            )
 
         return ResponseEntity.ok(response)
     }

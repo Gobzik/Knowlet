@@ -33,13 +33,12 @@ class DemoEntityController(
     private val createDemoEntityUseCase: CreateDemoEntityUseCase,
     private val getDemoEntityUseCase: GetDemoEntityUseCase,
     private val updateDemoEntityAuthIntegrationUseCase: UpdateDemoEntityAuthIntegrationUseCase,
-    private val deleteDemoEntityUseCase: DeleteDemoEntityUseCase
+    private val deleteDemoEntityUseCase: DeleteDemoEntityUseCase,
 ) {
-
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     fun createDemoEntity(
-        @Valid @RequestBody request: CreateDemoEntityRequest
+        @Valid @RequestBody request: CreateDemoEntityRequest,
     ): ResponseEntity<DemoEntityResponse> {
         val command = request.toCommand()
         val demoEntity = createDemoEntityUseCase.createDemoEntity(command)
@@ -53,9 +52,8 @@ class DemoEntityController(
 
     @GetMapping("/{id}")
     fun getDemoEntityById(
-        @PathVariable id: UUID
+        @PathVariable id: UUID,
     ): ResponseEntity<DemoEntityResponse> {
-
         val demoEntity = getDemoEntityUseCase.getById(id)
         val response = DemoEntityResponse.fromDomain(demoEntity)
 
@@ -64,9 +62,8 @@ class DemoEntityController(
 
     @GetMapping("/path/{demoPath}")
     fun getDemoEntityByPath(
-        @PathVariable demoPath: String
+        @PathVariable demoPath: String,
     ): ResponseEntity<DemoEntityResponse> {
-
         val demoEntity = getDemoEntityUseCase.getByDemoPath(demoPath)
         val response = DemoEntityResponse.fromDomain(demoEntity)
 
@@ -84,11 +81,12 @@ class DemoEntityController(
         val end = minOf(start + pageSize, allEntities.size)
         val pageEntities = allEntities.subList(start.coerceAtLeast(0), end)
 
-        val response = DemoEntityListResponse.fromDomain(
-            entities = pageEntities,
-            page = page,
-            pageSize = pageSize
-        )
+        val response =
+            DemoEntityListResponse.fromDomain(
+                entities = pageEntities,
+                page = page,
+                pageSize = pageSize,
+            )
 
         return ResponseEntity.ok(response)
     }
@@ -96,9 +94,8 @@ class DemoEntityController(
     @PatchMapping("/{id}/auth-integration")
     fun updateAuthIntegration(
         @PathVariable id: UUID,
-        @Valid @RequestBody request: UpdateDemoEntityAuthRequest
+        @Valid @RequestBody request: UpdateDemoEntityAuthRequest,
     ): ResponseEntity<DemoEntityResponse> {
-
         val command = request.toCommand(id)
         val updatedEntity = updateDemoEntityAuthIntegrationUseCase.execute(command)
         val response = DemoEntityMapper.toResponse(updatedEntity)
@@ -108,9 +105,9 @@ class DemoEntityController(
 
     @GetMapping("/view-patchable")
     fun getViewPatchableDemoEntities(): ResponseEntity<List<DemoEntityResponse>> {
-
-        val service = getDemoEntityUseCase as? GetDemoEntityService
-            ?: throw IllegalStateException("GetDemoEntityUseCase implementation not found")
+        val service =
+            getDemoEntityUseCase as? GetDemoEntityService
+                ?: throw IllegalStateException("GetDemoEntityUseCase implementation not found")
 
         val patchableEntities = service.getViewPatchable()
         val responses = DemoEntityMapper.toResponseList(patchableEntities)
@@ -123,9 +120,8 @@ class DemoEntityController(
         value = ["/{id}"],
     )
     fun checkDemoEntityExists(
-        @PathVariable id: UUID
+        @PathVariable id: UUID,
     ): ResponseEntity<Void> {
-
         val exists = getDemoEntityUseCase.existsById(id)
 
         return if (exists) {
@@ -138,7 +134,7 @@ class DemoEntityController(
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     fun deleteDemoEntity(
-        @PathVariable id: UUID
+        @PathVariable id: UUID,
     ): ResponseEntity<Void> {
         deleteDemoEntityUseCase.deleteDemoEntity(DeleteDemoEntityCommand(id))
 
@@ -153,26 +149,27 @@ class DemoEntityController(
         @RequestParam(required = false) authIntegrated: Boolean?,
         @RequestParam(required = false) canInjectAuth: Boolean?,
         @RequestParam(defaultValue = "1") page: Int,
-        @RequestParam(defaultValue = "20") pageSize: Int
+        @RequestParam(defaultValue = "20") pageSize: Int,
     ): ResponseEntity<DemoEntityListResponse> {
-
         val allEntities = getDemoEntityUseCase.getAll()
 
-        val filtered = allEntities.filter { entity ->
-            (descriptionContains == null || entity.description.contains(descriptionContains, ignoreCase = true)) &&
-                (authIntegrated == null || entity.authIntegrated == authIntegrated) &&
-                (canInjectAuth == null || entity.canInjectAuth == canInjectAuth)
-        }
+        val filtered =
+            allEntities.filter { entity ->
+                (descriptionContains == null || entity.description.contains(descriptionContains, ignoreCase = true)) &&
+                    (authIntegrated == null || entity.authIntegrated == authIntegrated) &&
+                    (canInjectAuth == null || entity.canInjectAuth == canInjectAuth)
+            }
 
         val start = (page - 1) * pageSize
         val end = minOf(start + pageSize, filtered.size)
         val pageEntities = filtered.subList(start.coerceAtLeast(0), end)
 
-        val response = DemoEntityListResponse.fromDomain(
-            entities = pageEntities,
-            page = page,
-            pageSize = pageSize,
-        )
+        val response =
+            DemoEntityListResponse.fromDomain(
+                entities = pageEntities,
+                page = page,
+                pageSize = pageSize,
+            )
 
         return ResponseEntity.ok(response)
     }

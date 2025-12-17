@@ -27,7 +27,6 @@ class PublicationEntityFactory {
         }
 
         fun validate(description: String) {
-
             val errors = mutableListOf<String>()
 
             if (description.isBlank()) {
@@ -41,7 +40,7 @@ class PublicationEntityFactory {
             if (errors.isNotEmpty()) {
                 throw InvalidPublicationEntityDataException(
                     message = "Invalid publication entity data",
-                    errors = errors
+                    errors = errors,
                 )
             }
         }

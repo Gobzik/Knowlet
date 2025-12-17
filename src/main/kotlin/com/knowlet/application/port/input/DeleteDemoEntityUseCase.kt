@@ -7,5 +7,5 @@ interface DeleteDemoEntityUseCase {
 }
 
 data class DeleteDemoEntityCommand(
-    val id: UUID
+    val id: UUID,
 )

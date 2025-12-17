@@ -6,7 +6,8 @@ import org.springframework.stereotype.Repository
 import java.util.UUID
 
 @Repository
-interface PublicationEntityJpaRepository: JpaRepository<PublicationJpaEntity, UUID> {
+interface PublicationEntityJpaRepository : JpaRepository<PublicationJpaEntity, UUID> {
     fun findByAuthorId(authorId: UUID): List<PublicationJpaEntity>
+
     override fun existsById(id: UUID): Boolean
 }

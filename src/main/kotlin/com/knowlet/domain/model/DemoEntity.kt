@@ -10,10 +10,9 @@ data class DemoEntity(
     val authIntegrated: Boolean = false,
     val canInjectAuth: Boolean = false,
 ) {
-
     fun updateAuthSettings(
         authIntegrated: Boolean? = null,
-        canInjectAuth: Boolean? = null
+        canInjectAuth: Boolean? = null,
     ): DemoEntity {
         val finalCanInjectAuth = canInjectAuth ?: this.canInjectAuth
         val finalAuthIntegrated = authIntegrated ?: this.authIntegrated
@@ -21,13 +20,13 @@ data class DemoEntity(
         if (finalCanInjectAuth && !finalAuthIntegrated) {
             throw IllegalArgumentException(
                 "Cannot set canInjectAuth=true when authIntegrated=false. " +
-                    "Authentication must be integrated to inject credentials."
+                    "Authentication must be integrated to inject credentials.",
             )
         }
 
         return this.copy(
             authIntegrated = finalAuthIntegrated,
-            canInjectAuth = finalCanInjectAuth
+            canInjectAuth = finalCanInjectAuth,
         )
     }
 
