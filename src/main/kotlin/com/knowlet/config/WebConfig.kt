@@ -4,9 +4,6 @@ import org.springframework.context.annotation.Configuration
 import org.springframework.web.servlet.config.annotation.CorsRegistry
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer
 
-/**
- * Web configuration for CORS and other web-related settings
- */
 @Configuration
 class WebConfig : WebMvcConfigurer {
 

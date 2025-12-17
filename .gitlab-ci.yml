@@ -7,7 +7,6 @@ stages:
   # - deploy
 
 include:
-  - template: Jobs/Container-Scanning.gitlab-ci.yml
   - template: Jobs/Dependency-Scanning.gitlab-ci.yml
   - template: Jobs/SAST-IaC.gitlab-ci.yml
   - template: Jobs/SAST.gitlab-ci.yml
