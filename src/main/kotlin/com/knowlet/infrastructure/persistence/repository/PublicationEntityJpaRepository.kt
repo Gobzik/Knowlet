@@ -7,6 +7,6 @@ import java.util.UUID
 
 @Repository
 interface PublicationEntityJpaRepository: JpaRepository<PublicationJpaEntity, UUID> {
-    fun findByAuthorId(authorId: String): List<PublicationJpaEntity>
-    fun existsById(publicationId: String): Boolean
+    fun findByAuthorId(authorId: UUID): List<PublicationJpaEntity>
+    override fun existsById(id: UUID): Boolean
 }

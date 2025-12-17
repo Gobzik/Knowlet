@@ -11,6 +11,7 @@ class PublicationEntityFactory {
             description: String,
             demoId: UUID,
             authorId: UUID,
+            name: String,
         ): PublicationEntity {
             validate(description)
 

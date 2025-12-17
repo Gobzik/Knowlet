@@ -1,6 +1,6 @@
 package com.knowlet.application.service
 
-import com.knowlet.application.exception.DemoAppAlreadyExistsException
+import com.knowlet.application.exception.DemoEntityAlreadyExistsException
 import com.knowlet.application.port.input.CreateDemoEntityCommand
 import com.knowlet.application.port.input.CreateDemoEntityUseCase
 import com.knowlet.application.port.output.DemoEntityRepositoryPort
@@ -32,7 +32,7 @@ class CreateDemoEntityService(
         val exists = demoEntityRepositoryPort.existsByDemoPath(command.demoPath)
 
         if (exists) {
-            throw DemoAppAlreadyExistsException(
+            throw DemoEntityAlreadyExistsException(
                 "Demo entity with path '${command.demoPath}' already exists"
             )
         }
