@@ -13,7 +13,7 @@ object PublicationMapper {
             description = publication.description,
             authorId = publication.authorId,
             demoId = publication.demoId,
-            createdAt = publication.createdAt,
+            createdAt = publication.createdAt.toString(),
             links = generateLinks(publication.id)
         )
     }
