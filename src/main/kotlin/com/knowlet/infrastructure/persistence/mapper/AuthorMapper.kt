@@ -10,10 +10,10 @@ object AuthorMapper {
             id = author.id,
             userId = author.userId
         )
+
     fun toDomain(entity: AuthorJpaEntity): Author =
         Author(
             id = entity.id,
             userId = entity.userId
         )
 }
-

@@ -15,6 +15,7 @@ class AuthorRepositoryAdapter(
         val entity = AuthorMapper.toJpa(author)
         return AuthorMapper.toDomain(jpaRepository.save(entity))
     }
+
     override fun findById(id: UUID): Author? =
         jpaRepository.findById(id)
             .map { AuthorMapper.toDomain(it) }

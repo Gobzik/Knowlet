@@ -16,6 +16,7 @@ class AuthorController(
         val author = authorUseCase.createAuthor(userId)
         return AuthorPresentationMapper.toDto(author)
     }
+
     @GetMapping("/{id}")
     fun getById(@PathVariable id: UUID): AuthorDto {
         val author = authorUseCase.getAuthorById(id)
