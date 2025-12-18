@@ -40,8 +40,9 @@ dependencies {
     implementation(libs.kotlinx.coroutines.core)
     implementation(libs.kotlinx.coroutines.reactor)
 
-    runtimeOnly(libs.h2)
+    testRuntimeOnly(libs.h2)
     runtimeOnly(libs.postgresql)
+    implementation(libs.flyway.core)
 
     implementation(libs.springdoc.openapi.starter.webmvc.ui)
 
