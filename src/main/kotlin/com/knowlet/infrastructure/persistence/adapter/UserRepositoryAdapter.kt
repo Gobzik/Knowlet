@@ -15,7 +15,7 @@ class UserRepositoryAdapter(
 ) : UserRepositoryPort {
 
     override fun save(user: User): User {
-        val entity = mapper.toEntity(user)
+        val entity = mapper.toJpa(user)
         val savedEntity = jpaRepository.save(entity)
         return mapper.toDomain(savedEntity)
     }
@@ -35,10 +35,3 @@ class UserRepositoryAdapter(
     override fun findByEmail(email: String): User? {
         return jpaRepository.findByEmail(email)?.let { mapper.toDomain(it) }
     }
-
-    // We use a soft delete
-//    override fun deleteById(id: UUID) {
-//        jpaRepository.deleteById(id)
-//    }
-}
-
