@@ -2,6 +2,7 @@ package com.knowlet.application.service
 
 import com.knowlet.application.port.input.UserUseCase
 import com.knowlet.application.port.output.UserRepositoryPort
+import com.knowlet.domain.exception.EntityNotFoundException
 import com.knowlet.domain.model.User
 import org.springframework.stereotype.Service
 import org.springframework.transaction.annotation.Transactional
@@ -32,7 +33,7 @@ class UserService(
     }
 
     override fun updateUser(id: UUID, command: UserUseCase.UpdateUserCommand): User {
-        val user = userRepository.findById(id) ?: throw NoSuchElementException("User with ID $id not found")
+        val user = userRepository.findById(id) ?: throw EntityNotFoundException("User with ID $id not found")
 
         val updatedUser = user.copy(
             firstName = command.firstName,
@@ -45,7 +46,7 @@ class UserService(
     }
 
     override fun deleteUser(id: UUID) {
-        val user = userRepository.findById(id) ?: throw NoSuchElementException("User with ID $id not found")
+        val user = userRepository.findById(id) ?: throw EntityNotFoundException("User with ID $id not found")
 
         if (user.isActive()) {
             val softDeletedUser = user.copy(

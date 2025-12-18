@@ -1,6 +1,7 @@
 package com.knowlet.presentation.controller
 
 import com.knowlet.application.port.input.UserUseCase
+import com.knowlet.domain.exception.EntityNotFoundException
 import com.knowlet.presentation.dto.CreateUserRequestDto
 import com.knowlet.presentation.dto.UpdateUserRequestDto
 import com.knowlet.presentation.dto.UserResponseDto
@@ -48,7 +49,7 @@ class UserController(
         return try {
             val user = userUseCase.updateUser(id, command)
             ResponseEntity.ok(mapper.toResponseDto(user))
-        } catch (e: NoSuchElementException) {
+        } catch (e: EntityNotFoundException) {
             ResponseEntity.notFound().build()
         }
     }
@@ -58,7 +59,7 @@ class UserController(
         return try {
             userUseCase.deleteUser(id)
             ResponseEntity.noContent().build()
-        } catch (e: NoSuchElementException) {
+        } catch (e: EntityNotFoundException) {
             ResponseEntity.notFound().build()
         }
     }
