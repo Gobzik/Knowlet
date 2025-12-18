@@ -7,9 +7,16 @@ import java.util.*
 
 interface UserUseCase {
     fun createUser(command: CreateUserCommand): User
+
     fun getUserById(id: UUID): User?
-    fun updateUser(id: UUID, command: UpdateUserCommand): User
+
+    fun updateUser(
+        id: UUID,
+        command: UpdateUserCommand,
+    ): User
+
     fun deleteUser(id: UUID)
+
     fun getAllUsers(): List<User>
 
     data class CreateUserCommand(
@@ -18,13 +25,13 @@ interface UserUseCase {
         val lastName: String,
         val email: String,
         val phone: String,
-        val birthday: LocalDate
+        val birthday: LocalDate,
     )
 
     data class UpdateUserCommand(
         val firstName: String,
         val lastName: String,
         val phone: String,
-        val lastSeen: LocalDateTime? = null
+        val lastSeen: LocalDateTime? = null,
     )
 }

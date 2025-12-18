@@ -9,5 +9,5 @@ class AuthorJpaEntity(
     @Id
     val id: UUID,
     @Column(name = "user_id", nullable = false)
-    val userId: UUID
+    val userId: UUID,
 )

@@ -7,5 +7,5 @@ data class ErrorResponseDto(
     val status: Int,
     val error: String,
     val message: String,
-    val path: String? = null
+    val path: String? = null,
 )

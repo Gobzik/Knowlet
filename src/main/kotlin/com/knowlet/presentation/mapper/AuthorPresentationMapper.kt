@@ -7,6 +7,6 @@ object AuthorPresentationMapper {
     fun toDto(author: Author): AuthorDto =
         AuthorDto(
             id = author.id,
-            userId = author.userId
+            userId = author.userId,
         )
 }

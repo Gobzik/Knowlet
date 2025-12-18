@@ -13,9 +13,7 @@ data class User(
     val phone: String,
     val birthday: LocalDate,
     var lastSeen: LocalDateTime,
-
     override val id: UUID = IdGenerator.generateUUID(),
     override val createdAt: LocalDateTime = LocalDateTime.now(),
-    override var deletedAt: LocalDateTime? = null
-
+    override var deletedAt: LocalDateTime? = null,
 ) : BaseEntity(id, createdAt, deletedAt)

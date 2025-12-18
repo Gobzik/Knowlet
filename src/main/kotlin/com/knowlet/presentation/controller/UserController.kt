@@ -15,11 +15,12 @@ import java.util.*
 @RequestMapping("/api/v1/users")
 class UserController(
     private val userUseCase: UserUseCase,
-    private val mapper: UserPresentationMapper
+    private val mapper: UserPresentationMapper,
 ) {
-
     @PostMapping
-    fun createUser(@RequestBody request: CreateUserRequestDto): ResponseEntity<UserResponseDto> {
+    fun createUser(
+        @RequestBody request: CreateUserRequestDto,
+    ): ResponseEntity<UserResponseDto> {
         val command = mapper.toCreateCommand(request)
         val user = userUseCase.createUser(command)
         val response = mapper.toResponseDto(user)
@@ -27,7 +28,9 @@ class UserController(
     }
 
     @GetMapping("/{id}")
-    fun getUserById(@PathVariable id: UUID): ResponseEntity<UserResponseDto> {
+    fun getUserById(
+        @PathVariable id: UUID,
+    ): ResponseEntity<UserResponseDto> {
         val user = userUseCase.getUserById(id)
         return if (user != null) {
             ResponseEntity.ok(mapper.toResponseDto(user))
@@ -44,7 +47,10 @@ class UserController(
     }
 
     @PutMapping("/{id}")
-    fun updateUser(@PathVariable id: UUID, @RequestBody request: UpdateUserRequestDto): ResponseEntity<UserResponseDto> {
+    fun updateUser(
+        @PathVariable id: UUID,
+        @RequestBody request: UpdateUserRequestDto,
+    ): ResponseEntity<UserResponseDto> {
         val command = mapper.toUpdateCommand(request)
         return try {
             val user = userUseCase.updateUser(id, command)
@@ -55,12 +61,13 @@ class UserController(
     }
 
     @DeleteMapping("/{id}")
-    fun deleteUser(@PathVariable id: UUID): ResponseEntity<Void> {
-        return try {
+    fun deleteUser(
+        @PathVariable id: UUID,
+    ): ResponseEntity<Void> =
+        try {
             userUseCase.deleteUser(id)
             ResponseEntity.noContent().build()
         } catch (e: EntityNotFoundException) {
             ResponseEntity.notFound().build()
         }
-    }
 }

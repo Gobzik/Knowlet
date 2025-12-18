@@ -7,5 +7,5 @@ import java.util.*
 open class BaseEntity(
     open val id: UUID = IdGenerator.generateUUID(),
     override val createdAt: LocalDateTime = LocalDateTime.now(),
-    override var deletedAt: LocalDateTime? = null
+    override var deletedAt: LocalDateTime? = null,
 ) : BaseAuditEntity(createdAt, deletedAt)

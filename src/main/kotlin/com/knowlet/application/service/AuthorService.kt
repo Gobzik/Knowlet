@@ -9,18 +9,18 @@ import java.util.UUID
 
 @Service
 class AuthorService(
-    private val authorRepository: AuthorRepositoryPort
+    private val authorRepository: AuthorRepositoryPort,
 ) : AuthorUseCase {
     override fun createAuthor(userId: UUID): Author {
-        val author = Author(
-            id = UUID.randomUUID(),
-            userId = userId
-        )
+        val author =
+            Author(
+                id = UUID.randomUUID(),
+                userId = userId,
+            )
         return authorRepository.save(author)
     }
 
-    override fun getAuthorById(id: UUID): Author {
-        return authorRepository.findById(id)
+    override fun getAuthorById(id: UUID): Author =
+        authorRepository.findById(id)
             ?: throw EntityNotFoundException("Author not found: $id")
-    }
 }

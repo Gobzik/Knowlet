@@ -14,7 +14,7 @@ data class UserResponseDto(
     val email: String,
     val phone: String,
     val birthday: LocalDate,
-    val lastSeen: LocalDateTime
+    val lastSeen: LocalDateTime,
 )
 
 data class CreateUserRequestDto(
@@ -23,11 +23,11 @@ data class CreateUserRequestDto(
     val lastName: String,
     val email: String,
     val phone: String,
-    val birthday: LocalDate
+    val birthday: LocalDate,
 )
 
 data class UpdateUserRequestDto(
     val firstName: String,
     val lastName: String,
-    val phone: String
+    val phone: String,
 )

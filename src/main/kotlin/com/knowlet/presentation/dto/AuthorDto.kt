@@ -4,5 +4,5 @@ import java.util.UUID
 
 data class AuthorDto(
     val id: UUID,
-    val userId: UUID
+    val userId: UUID,
 )

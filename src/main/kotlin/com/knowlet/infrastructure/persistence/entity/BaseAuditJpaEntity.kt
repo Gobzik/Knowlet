@@ -8,7 +8,6 @@ import java.time.LocalDateTime
 open class BaseAuditJpaEntity(
     @Column(name = "created_at", nullable = false)
     open val createdAt: LocalDateTime,
-
     @Column(name = "deleted_at")
-    open var deletedAt: LocalDateTime? = null
+    open var deletedAt: LocalDateTime? = null,
 )

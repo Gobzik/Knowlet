@@ -60,12 +60,13 @@ dependencies {
 
 tasks.withType<KotlinCompile> {
     kotlinOptions {
-        freeCompilerArgs = listOf(
-            "-Xjsr305=strict",
-            "-Xjvm-default=all",
-            "-Xopt-in=kotlin.RequiresOptIn",
-            "-Xopt-in=kotlin.ExperimentalStdlibApi"
-        )
+        freeCompilerArgs =
+            listOf(
+                "-Xjsr305=strict",
+                "-Xjvm-default=all",
+                "-Xopt-in=kotlin.RequiresOptIn",
+                "-Xopt-in=kotlin.ExperimentalStdlibApi",
+            )
         jvmTarget = "21"
         allWarningsAsErrors = false
     }
@@ -155,12 +156,13 @@ tasks.jacocoTestCoverageVerification {
         }
         rule {
             element = "CLASS"
-            excludes = listOf(
-                "*.config.*",
-                "*.dto.*",
-                "*.entity.*",
-                "*.KnowletBackendApplication*"
-            )
+            excludes =
+                listOf(
+                    "*.config.*",
+                    "*.dto.*",
+                    "*.entity.*",
+                    "*.KnowletBackendApplication*",
+                )
             limit {
                 counter = "LINE"
                 value = "COVEREDRATIO"

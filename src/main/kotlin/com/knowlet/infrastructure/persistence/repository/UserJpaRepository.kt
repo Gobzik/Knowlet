@@ -8,5 +8,6 @@ import java.util.*
 @Repository
 interface UserJpaRepository : JpaRepository<UserJpaEntity, UUID> {
     fun findByUsername(username: String): UserJpaEntity?
+
     fun findByEmail(email: String): UserJpaEntity?
 }

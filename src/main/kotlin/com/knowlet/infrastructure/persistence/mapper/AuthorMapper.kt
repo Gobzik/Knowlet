@@ -4,16 +4,15 @@ import com.knowlet.domain.model.Author
 import com.knowlet.infrastructure.persistence.entity.AuthorJpaEntity
 
 object AuthorMapper {
-
     fun toJpa(author: Author): AuthorJpaEntity =
         AuthorJpaEntity(
             id = author.id,
-            userId = author.userId
+            userId = author.userId,
         )
 
     fun toDomain(entity: AuthorJpaEntity): Author =
         Author(
             id = entity.id,
-            userId = entity.userId
+            userId = entity.userId,
         )
 }

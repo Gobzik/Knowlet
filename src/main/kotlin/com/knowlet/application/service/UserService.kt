@@ -12,35 +12,37 @@ import java.util.*
 @Service
 @Transactional
 class UserService(
-    private val userRepository: UserRepositoryPort
+    private val userRepository: UserRepositoryPort,
 ) : UserUseCase {
-
     override fun createUser(command: UserUseCase.CreateUserCommand): User {
-        val newUser = User(
-            username = command.username,
-            firstName = command.firstName,
-            lastName = command.lastName,
-            email = command.email,
-            phone = command.phone,
-            birthday = command.birthday,
-            lastSeen = LocalDateTime.now()
-        )
+        val newUser =
+            User(
+                username = command.username,
+                firstName = command.firstName,
+                lastName = command.lastName,
+                email = command.email,
+                phone = command.phone,
+                birthday = command.birthday,
+                lastSeen = LocalDateTime.now(),
+            )
         return userRepository.save(newUser)
     }
 
-    override fun getUserById(id: UUID): User? {
-        return userRepository.findById(id)
-    }
+    override fun getUserById(id: UUID): User? = userRepository.findById(id)
 
-    override fun updateUser(id: UUID, command: UserUseCase.UpdateUserCommand): User {
+    override fun updateUser(
+        id: UUID,
+        command: UserUseCase.UpdateUserCommand,
+    ): User {
         val user = userRepository.findById(id) ?: throw EntityNotFoundException("User with ID $id not found")
 
-        val updatedUser = user.copy(
-            firstName = command.firstName,
-            lastName = command.lastName,
-            phone = command.phone,
-            lastSeen = command.lastSeen ?: user.lastSeen
-        )
+        val updatedUser =
+            user.copy(
+                firstName = command.firstName,
+                lastName = command.lastName,
+                phone = command.phone,
+                lastSeen = command.lastSeen ?: user.lastSeen,
+            )
 
         return userRepository.save(updatedUser)
     }
@@ -49,14 +51,13 @@ class UserService(
         val user = userRepository.findById(id) ?: throw EntityNotFoundException("User with ID $id not found")
 
         if (user.isActive()) {
-            val softDeletedUser = user.copy(
-                deletedAt = LocalDateTime.now()
-            )
+            val softDeletedUser =
+                user.copy(
+                    deletedAt = LocalDateTime.now(),
+                )
             userRepository.save(softDeletedUser)
         }
     }
 
-    override fun getAllUsers(): List<User> {
-        return userRepository.findAll().filter { it.isActive() }
-    }
+    override fun getAllUsers(): List<User> = userRepository.findAll().filter { it.isActive() }
 }

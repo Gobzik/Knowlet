@@ -9,7 +9,7 @@ import java.util.UUID
 
 @Component
 class AuthorRepositoryAdapter(
-    private val jpaRepository: AuthorJpaRepository
+    private val jpaRepository: AuthorJpaRepository,
 ) : AuthorRepositoryPort {
     override fun save(author: Author): Author {
         val entity = AuthorMapper.toJpa(author)
@@ -17,7 +17,8 @@ class AuthorRepositoryAdapter(
     }
 
     override fun findById(id: UUID): Author? =
-        jpaRepository.findById(id)
+        jpaRepository
+            .findById(id)
             .map { AuthorMapper.toDomain(it) }
             .orElse(null)
 }
