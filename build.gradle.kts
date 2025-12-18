@@ -2,20 +2,17 @@ import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 import org.springframework.boot.gradle.tasks.bundling.BootJar
 
 plugins {
-    // Core plugins
     alias(libs.plugins.spring.boot)
     alias(libs.plugins.spring.dependency.management)
     alias(libs.plugins.kotlin.jvm)
     alias(libs.plugins.kotlin.spring)
     alias(libs.plugins.kotlin.jpa)
 
-    // Code Quality
     alias(libs.plugins.ktlint)
     alias(libs.plugins.detekt)
     jacoco
 }
 
-// Apply Docker tasks
 apply(from = "$rootDir/gradle/docker.gradle.kts")
 
 group = "com.knowlet"
@@ -31,45 +28,35 @@ repositories {
 }
 
 dependencies {
-    // Spring Boot
     implementation(libs.spring.boot.starter.web)
     implementation(libs.spring.boot.starter.data.jpa)
     implementation(libs.spring.boot.starter.validation)
     implementation(libs.spring.boot.starter.actuator)
     implementation(libs.spring.boot.starter.cache)
 
-    // Kotlin
     implementation(libs.kotlin.reflect)
     implementation(libs.kotlin.stdlib.jdk8)
     implementation(libs.jackson.module.kotlin)
     implementation(libs.kotlinx.coroutines.core)
     implementation(libs.kotlinx.coroutines.reactor)
 
-    // Database
     runtimeOnly(libs.h2)
-    // For Postgresql
-    // runtimeOnly(libs.postgresql)
+    runtimeOnly(libs.postgresql)
 
-    // Documentation
     implementation(libs.springdoc.openapi.starter.webmvc.ui)
 
-    // Observability
     implementation(libs.micrometer.core)
     implementation(libs.micrometer.registry.prometheus)
 
-    // Utilities
     implementation(libs.apache.commons.lang3)
 
-    // Development
     developmentOnly(libs.spring.boot.devtools)
 
-    // Testing
     testImplementation(libs.bundles.test.essentials)
     testImplementation(libs.testcontainers.junit.jupiter)
     testImplementation(libs.testcontainers.postgresql)
 }
 
-// Kotlin Compiler Options
 tasks.withType<KotlinCompile> {
     kotlinOptions {
         freeCompilerArgs = listOf(
@@ -83,7 +70,6 @@ tasks.withType<KotlinCompile> {
     }
 }
 
-// Java Compilation
 tasks.withType<JavaCompile> {
     sourceCompatibility = "21"
     targetCompatibility = "21"
@@ -91,7 +77,6 @@ tasks.withType<JavaCompile> {
     options.isIncremental = true
 }
 
-// Testing Configuration
 tasks.withType<Test> {
     useJUnitPlatform()
     testLogging {
@@ -105,7 +90,6 @@ tasks.withType<Test> {
     systemProperty("spring.profiles.active", "test")
 }
 
-// Process resources to replace version placeholder
 tasks.processResources {
     filesMatching("**/application.yml") {
         filter { line ->
@@ -114,7 +98,6 @@ tasks.processResources {
     }
 }
 
-// BootJar Configuration
 tasks.named<BootJar>("bootJar") {
     archiveFileName.set("${project.name}-${project.version}.jar")
     layered {
@@ -122,13 +105,11 @@ tasks.named<BootJar>("bootJar") {
     }
 }
 
-// JAR Configuration
 tasks.named<Jar>("jar") {
     enabled = false
     archiveClassifier.set("")
 }
 
-// Ktlint Configuration
 ktlint {
     version.set(libs.versions.ktlint.get())
     debug.set(false)
@@ -143,7 +124,6 @@ ktlint {
     }
 }
 
-// Detekt Configuration
 detekt {
     buildUponDefaultConfig = true
     allRules = false
@@ -151,7 +131,6 @@ detekt {
     baseline = file("$projectDir/config/detekt/baseline.xml")
 }
 
-// Jacoco Configuration
 jacoco {
     toolVersion = "0.8.11"
 }
@@ -190,14 +169,12 @@ tasks.jacocoTestCoverageVerification {
     }
 }
 
-// Task Dependencies
 tasks.check {
     dependsOn(tasks.ktlintCheck)
     dependsOn(tasks.detekt)
     dependsOn(tasks.jacocoTestReport)
 }
 
-// Clean Task
 tasks.named("clean") {
     doLast {
         delete("$projectDir/.gradle")
