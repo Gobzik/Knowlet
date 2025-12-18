@@ -1,7 +1,6 @@
 package com.knowlet.application.service
 
 import com.knowlet.application.port.input.AuthUseCase
-import com.knowlet.application.port.input.RegisterUseCase
 import com.knowlet.application.port.output.UserRepositoryPort
 import com.knowlet.common.util.JwtService
 import com.knowlet.domain.model.User
