@@ -20,7 +20,7 @@ class UserMapper {
         lastSeen = entity.lastSeen
     )
 
-    fun toEntity(domain: User): UserJpaEntity = UserJpaEntity(
+    fun toJpa(domain: User): UserJpaEntity = UserJpaEntity(
         id = domain.id,
         createdAt = domain.createdAt,
         deletedAt = domain.deletedAt,
