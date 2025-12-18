@@ -35,3 +35,4 @@ class UserRepositoryAdapter(
     override fun findByEmail(email: String): User? {
         return jpaRepository.findByEmail(email)?.let { mapper.toDomain(it) }
     }
+}
