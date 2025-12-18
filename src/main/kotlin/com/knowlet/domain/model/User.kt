@@ -8,14 +8,14 @@ import java.util.*
 
 
 data class User(
-    val username: String,
+    internal val username: String,
     val firstName: String,
     val lastName: String,
     val email: String,
     val phone: String,
     val birthday: LocalDate,
     var lastSeen: LocalDateTime,
-    val passwordHash: String,
+    val passwordHash: String? = null,
 
     override val id: UUID = UUID.randomUUID(),
     override val createdAt: LocalDateTime = LocalDateTime.now(),
@@ -29,11 +29,8 @@ data class User(
     }
 
     override fun getPassword(): String? {
-        // The password is not stored in the domain model.
-        // This method is typically used by the AuthenticationProvider.
-        // We rely on the persistence layer to provide the password hash
-        // to the DaoAuthenticationProvider.
-        return null
+        return passwordHash
     }
 
+    override fun getUsername(): String = username
 }
