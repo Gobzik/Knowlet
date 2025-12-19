@@ -6,6 +6,7 @@ import com.knowlet.application.port.input.GetDemoEntityUseCase
 import com.knowlet.presentation.dto.CreateDemoEntityRequest
 import com.knowlet.presentation.dto.DemoEntityListResponse
 import com.knowlet.presentation.dto.DemoEntityResponse
+import com.knowlet.presentation.dto.GenerateDemoRequest
 import jakarta.validation.Valid
 import org.springframework.http.HttpStatus
 import org.springframework.http.ResponseEntity
@@ -141,5 +142,11 @@ class DemoEntityController(
         )
 
         return ResponseEntity.ok(response)
+    }
+
+    @PostMapping("/generate")
+    fun generateDemo(@RequestBody request: GenerateDemoRequest): ResponseEntity<Void> {
+        println("Demo generation requested ${request.description}")
+        return ResponseEntity.status(HttpStatus.NO_CONTENT).build()
     }
 }
