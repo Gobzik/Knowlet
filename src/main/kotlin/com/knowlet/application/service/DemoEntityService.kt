@@ -7,7 +7,6 @@ import com.knowlet.application.port.input.GetDemoEntityUseCase
 import com.knowlet.application.port.input.UpdateDemoEntityCommand
 import com.knowlet.application.port.input.UpdateDemoEntityUseCase
 import com.knowlet.application.port.output.DemoEntityRepositoryPort
-import com.knowlet.domain.exception.EntityAlreadyExistsException
 import com.knowlet.domain.exception.EntityNotFoundException
 import com.knowlet.domain.model.DemoEntity
 import com.knowlet.domain.service.DemoEntityFactory
@@ -24,14 +23,15 @@ class DemoEntityService(
     UpdateDemoEntityUseCase,
     DeleteDemoEntityUseCase {
     override fun createDemoEntity(command: CreateDemoEntityCommand): DemoEntity {
-        validateDemoPathUnique(command.demoPath)
 
         val demoEntity = DemoEntityFactory.create(
             description = command.description,
             longDescription = command.longDescription,
             demoPath = command.demoPath,
             authIntegrated = command.authIntegrated,
-            canInjectAuth = command.canInjectAuth,
+            createdAt = command.createdAt,
+            updatedAt = command.updatedAt,
+            deletedAt = command.deletedAt,
         )
 
         return demoEntityRepositoryPort.save(demoEntity)
@@ -71,21 +71,16 @@ class DemoEntityService(
     override fun updateDemoEntity(command: UpdateDemoEntityCommand): DemoEntity {
         val existingEntity = getById(command.id)
 
-        command.demoPath?.let { newDemoPath ->
-            if (newDemoPath != existingEntity.demoPath) {
-                validateDemoPathUnique(newDemoPath)
-            }
-        }
-
         val updatedEntity = existingEntity.copy(
             description = command.description ?: existingEntity.description,
             longDescription = command.longDescription ?: existingEntity.longDescription,
             demoPath = command.demoPath ?: existingEntity.demoPath,
             authIntegrated = command.authIntegrated ?: existingEntity.authIntegrated,
-            canInjectAuth = command.canInjectAuth ?: existingEntity.canInjectAuth,
+            createdAt = command.createdAt ?: existingEntity.createdAt,
+            updatedAt = command.updatedAt ?: existingEntity.updatedAt,
+            deletedAt = command.deletedAt ?: existingEntity.deletedAt,
         )
 
-        validateAuthConfiguration(updatedEntity)
 
         return demoEntityRepositoryPort.save(updatedEntity)
     }
@@ -102,22 +97,5 @@ class DemoEntityService(
             demoEntityRepositoryPort.deleteById(entity.id)
             true
         } ?: false
-    }
-
-    private fun validateDemoPathUnique(demoPath: String) {
-        if (demoEntityRepositoryPort.existsByDemoPath(demoPath)) {
-            throw EntityAlreadyExistsException(
-                "Demo entity with path '$demoPath' already exists"
-            )
-        }
-    }
-
-    private fun validateAuthConfiguration(updatedDemoEntity: DemoEntity) {
-        if (updatedDemoEntity.canInjectAuth && !updatedDemoEntity.authIntegrated) {
-            throw IllegalArgumentException(
-                "Cannot set canInjectAuth=true when authIntegrated=false. " +
-                    "Authentication must be integrated to inject credentials."
-            )
-        }
     }
 }

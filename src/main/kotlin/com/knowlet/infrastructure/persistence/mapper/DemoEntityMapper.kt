@@ -13,7 +13,9 @@ class DemoEntityMapper {
             longDescription = jpaEntity.longDescription,
             demoPath = jpaEntity.demoPath,
             authIntegrated = jpaEntity.authIntegrated,
-            canInjectAuth = jpaEntity.canInjectAuth,
+            createdAt = jpaEntity.createdAt,
+            updatedAt = jpaEntity.updatedAt,
+            deletedAt = jpaEntity.deletedAt,
         )
     }
 
@@ -22,9 +24,11 @@ class DemoEntityMapper {
             id = domainEntity.id,
             description = domainEntity.description,
             longDescription = domainEntity.longDescription,
-            demoPath = domainEntity.demoPath,
+            demoPath = domainEntity.demoPath ?: "",
             authIntegrated = domainEntity.authIntegrated,
-            canInjectAuth = domainEntity.canInjectAuth,
+            createdAt = domainEntity.createdAt,
+            updatedAt = domainEntity.updatedAt,
+            deletedAt = domainEntity.deletedAt,
         )
     }
 }

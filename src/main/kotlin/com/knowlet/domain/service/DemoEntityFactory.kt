@@ -2,6 +2,7 @@ package com.knowlet.domain.service
 
 import com.knowlet.domain.exception.ValidationException
 import com.knowlet.domain.model.DemoEntity
+import java.time.LocalDateTime
 import java.util.UUID
 
 class DemoEntityFactory {
@@ -9,11 +10,14 @@ class DemoEntityFactory {
         fun create(
             description: String,
             longDescription: String,
-            demoPath: String,
+            demoPath: String? = null,
             authIntegrated: Boolean = false,
-            canInjectAuth: Boolean = false,
-        ): DemoEntity {
-            validate(description, longDescription, demoPath)
+            createdAt: LocalDateTime = LocalDateTime.now(),
+            updatedAt: LocalDateTime = LocalDateTime.now(),
+            deletedAt: LocalDateTime? = null,
+
+            ): DemoEntity {
+            validate(description, longDescription)
 
             return DemoEntity(
                 id = UUID.randomUUID(),
@@ -21,14 +25,15 @@ class DemoEntityFactory {
                 longDescription = longDescription,
                 demoPath = demoPath,
                 authIntegrated = authIntegrated,
-                canInjectAuth = canInjectAuth,
+                createdAt = createdAt,
+                updatedAt = updatedAt,
+                deletedAt = deletedAt,
             )
         }
 
         private fun validate(
             description: String,
             longDescription: String,
-            demoPath: String
         ) {
             val errors = mutableListOf<String>()
 
@@ -44,16 +49,6 @@ class DemoEntityFactory {
             }
             if (longDescription.length > 5000) {
                 errors.add("Long description must not exceed 5000 characters")
-            }
-
-            if (demoPath.isBlank()) {
-                errors.add("Demo path must not be blank")
-            }
-            if (demoPath.length > 500) {
-                errors.add("Demo path must not exceed 500 characters")
-            }
-            if (!demoPath.contains("://")) {
-                errors.add("Demo path must be a valid S3 path")
             }
 
             if (errors.isNotEmpty()) {

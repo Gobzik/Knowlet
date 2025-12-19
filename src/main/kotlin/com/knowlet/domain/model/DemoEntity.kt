@@ -1,14 +1,15 @@
 package com.knowlet.domain.model
 
+import java.time.LocalDateTime
 import java.util.UUID
 
 data class DemoEntity(
     val id: UUID,
     val description: String,
     val longDescription: String,
-    val demoPath: String,
+    val demoPath: String? = null,
     val authIntegrated: Boolean = false,
-    val canInjectAuth: Boolean = false,
-) {
-    fun canPatchView(): Boolean = authIntegrated && canInjectAuth
-}
+    val createdAt: LocalDateTime = LocalDateTime.now(),
+    val updatedAt: LocalDateTime = LocalDateTime.now(),
+    val deletedAt: LocalDateTime? = null,
+)

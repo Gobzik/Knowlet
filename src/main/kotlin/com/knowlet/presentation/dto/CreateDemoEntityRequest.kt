@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import com.knowlet.application.port.input.CreateDemoEntityCommand
 import jakarta.validation.constraints.NotBlank
 import jakarta.validation.constraints.Size
+import java.time.LocalDateTime
 
 data class CreateDemoEntityRequest(
 
@@ -17,24 +18,31 @@ data class CreateDemoEntityRequest(
     @param:JsonProperty("long_description")
     val longDescription: String,
 
-    @field:NotBlank(message = "Demo path is required")
-    @field:Size(min = 1, max = 500, message = "Demo path must be between 1 and 500 characters")
     @param:JsonProperty("demo_path")
-    val demoPath: String,
+    val demoPath: String?,
 
     @param:JsonProperty("auth_integrated")
     val authIntegrated: Boolean = false,
 
-    @param:JsonProperty("can_inject_auth")
-    val canInjectAuth: Boolean = false,
-) {
+    @param:JsonProperty("created_at")
+    val createdAt: LocalDateTime = LocalDateTime.now(),
+
+    @param:JsonProperty("updated_at")
+    val updatedAt: LocalDateTime = LocalDateTime.now(),
+
+    @param:JsonProperty("deleted_at")
+    val deletedAt: LocalDateTime? = null,
+
+    ) {
     fun toCommand(): CreateDemoEntityCommand {
         return CreateDemoEntityCommand(
             description = description,
             longDescription = longDescription,
-            demoPath = demoPath,
+            demoPath = demoPath ?: "",
             authIntegrated = authIntegrated,
-            canInjectAuth = canInjectAuth
+            createdAt = createdAt,
+            deletedAt = deletedAt,
+            updatedAt = updatedAt,
         )
     }
 }

@@ -10,9 +10,6 @@ data class DemoEntityListResponse(
 
     @param:JsonProperty("meta")
     val meta: MetaData,
-
-    @param:JsonProperty("_links")
-    val links: Map<String, DemoEntityResponse.Link> = emptyMap(),
 ) {
     data class MetaData(
         val total: Int,
@@ -38,21 +35,6 @@ data class DemoEntityListResponse(
                     page = page,
                     perSize = pageSize,
                     hasMore = entities.isNotEmpty()
-                ),
-                links = mapOf(
-                    "self" to DemoEntityResponse.Link(
-                        href = "/api/v1/demo-entities?page=$page&pageSize=$pageSize",
-                        rel = "self"
-                    ),
-                    "first" to DemoEntityResponse.Link(
-                        href = "/api/v1/demo-entities?page=1&pageSize=$pageSize",
-                        rel = "first"
-                    ),
-                    "create" to DemoEntityResponse.Link(
-                        href = "/api/v1/demo-entities",
-                        method = "POST",
-                        rel = "create"
-                    )
                 )
             )
         }

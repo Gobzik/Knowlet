@@ -97,7 +97,7 @@ class DemoEntityController(
         val exists = getDemoEntityUseCase.existsById(id)
 
         return if (exists) {
-            ResponseEntity.notFound().build()
+            ResponseEntity.ok().build()
         } else {
             ResponseEntity.notFound().build()
         }
@@ -119,7 +119,6 @@ class DemoEntityController(
     fun searchDemoEntities(
         @RequestParam(required = false) descriptionContains: String?,
         @RequestParam(required = false) authIntegrated: Boolean?,
-        @RequestParam(required = false) canInjectAuth: Boolean?,
         @RequestParam(defaultValue = "1") page: Int,
         @RequestParam(defaultValue = "20") pageSize: Int
     ): ResponseEntity<DemoEntityListResponse> {
@@ -128,8 +127,7 @@ class DemoEntityController(
 
         val filtered = allEntities.filter { entity ->
             (descriptionContains == null || entity.description.contains(descriptionContains, ignoreCase = true)) &&
-                (authIntegrated == null || entity.authIntegrated == authIntegrated) &&
-                (canInjectAuth == null || entity.canInjectAuth == canInjectAuth)
+                (authIntegrated == null || entity.authIntegrated == authIntegrated)
         }
 
         val start = (page - 1) * pageSize

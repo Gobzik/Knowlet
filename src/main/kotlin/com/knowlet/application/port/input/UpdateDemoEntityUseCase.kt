@@ -1,6 +1,7 @@
 package com.knowlet.application.port.input
 
 import com.knowlet.domain.model.DemoEntity
+import java.time.LocalDateTime
 import java.util.UUID
 
 interface UpdateDemoEntityUseCase {
@@ -13,5 +14,7 @@ data class UpdateDemoEntityCommand(
     val longDescription: String? = null,
     val demoPath: String? = null,
     val authIntegrated: Boolean? = null,
-    val canInjectAuth: Boolean? = null,
+    val createdAt: LocalDateTime? = null,
+    val updatedAt: LocalDateTime? = null,
+    val deletedAt: LocalDateTime? = null
 )
