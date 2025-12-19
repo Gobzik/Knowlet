@@ -7,4 +7,6 @@ interface AuthorRepositoryPort {
     fun save(author: Author): Author
 
     fun findById(id: UUID): Author?
+
+    fun deleteById(id: UUID)
 }

@@ -21,4 +21,8 @@ class AuthorRepositoryAdapter(
             .findById(id)
             .map { AuthorMapper.toDomain(it) }
             .orElse(null)
+
+    override fun deleteById(id: UUID) {
+        jpaRepository.deleteById(id)
+    }
 }
