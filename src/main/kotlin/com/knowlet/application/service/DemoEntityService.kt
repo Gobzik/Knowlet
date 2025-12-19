@@ -83,7 +83,7 @@ class DemoEntityService(
 
         validateAuthConfiguration(updatedEntity)
 
-        return demoEntityRepositoryPort.update(updatedEntity)
+        return demoEntityRepositoryPort.save(updatedEntity)
     }
 
     override fun deleteById(id: UUID): Boolean {

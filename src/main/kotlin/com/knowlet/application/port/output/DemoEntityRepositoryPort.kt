@@ -11,6 +11,5 @@ interface DemoEntityRepositoryPort {
     fun findByDemoPath(demoPath: String): DemoEntity?
     fun existsByDemoPath(demoPath: String): Boolean
     fun findAll(): List<DemoEntity>
-    fun update(demoEntity: DemoEntity): DemoEntity
     fun deleteById(id: UUID)
 }

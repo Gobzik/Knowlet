@@ -21,7 +21,6 @@ class PortConfig {
             override fun findByDemoPath(demoPath: String) = demoEntityRepository.findByDemoPath(demoPath)
             override fun existsByDemoPath(demoPath: String) = demoEntityRepository.existsByDemoPath(demoPath)
             override fun findAll(): List<DemoEntity> = demoEntityRepository.findAll()
-            override fun update(demoEntity: DemoEntity) = demoEntityRepository.save(demoEntity)
             override fun deleteById(id: UUID) = demoEntityRepository.deleteById(id)
         }
     }
