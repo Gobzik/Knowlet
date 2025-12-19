@@ -8,4 +8,5 @@ interface GetDemoEntityUseCase {
     fun getByDemoPath(demoPath: String): DemoEntity
     fun getAll(): List<DemoEntity>
     fun existsById(id: UUID): Boolean
+    fun existsByDemoPath(demoPath: String): Boolean
 }

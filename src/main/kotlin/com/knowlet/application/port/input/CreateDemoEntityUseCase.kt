@@ -12,10 +12,4 @@ data class CreateDemoEntityCommand(
     val demoPath: String,
     val authIntegrated: Boolean = false,
     val canInjectAuth: Boolean = false,
-) {
-    init {
-        require(description.isNotBlank()) { "The description cannot be blank." }
-        require(longDescription.isNotBlank()) { "The long description cannot be blank." }
-        require(demoPath.isNotBlank()) { "The demo path cannot be blank." }
-    }
-}
+)
