@@ -6,3 +6,7 @@ data class AuthorDto(
     val id: UUID,
     val userId: UUID
 )
+
+data class UpdateAuthorRequest(
+    var userId: UUID = UUID.randomUUID()
+)
