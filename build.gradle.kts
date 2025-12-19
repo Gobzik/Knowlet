@@ -66,6 +66,9 @@ dependencies {
     // Utilities
     implementation(libs.apache.commons.lang3)
 
+    // Redis
+    implementation(libs.spring.boot.starter.data.redis)
+
     // Development
     developmentOnly(libs.spring.boot.devtools)
 
