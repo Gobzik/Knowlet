@@ -7,7 +7,7 @@ import com.knowlet.application.port.input.GetDemoEntityUseCase
 import com.knowlet.application.port.input.UpdateDemoEntityCommand
 import com.knowlet.application.port.input.UpdateDemoEntityUseCase
 import com.knowlet.application.port.output.DemoEntityRepositoryPort
-import com.knowlet.domain.exception.DemoEntityAlreadyExistsException
+import com.knowlet.domain.exception.EntityAlreadyExistsException
 import com.knowlet.domain.exception.EntityNotFoundException
 import com.knowlet.domain.model.DemoEntity
 import com.knowlet.domain.service.DemoEntityFactory
@@ -106,7 +106,7 @@ class DemoEntityService(
 
     private fun validateDemoPathUnique(demoPath: String) {
         if (demoEntityRepositoryPort.existsByDemoPath(demoPath)) {
-            throw DemoEntityAlreadyExistsException(
+            throw EntityAlreadyExistsException(
                 "Demo entity with path '$demoPath' already exists"
             )
         }

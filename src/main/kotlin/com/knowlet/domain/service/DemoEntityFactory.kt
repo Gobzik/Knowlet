@@ -1,6 +1,6 @@
 package com.knowlet.domain.service
 
-import com.knowlet.domain.exception.InvalidDemoEntityDataException
+import com.knowlet.domain.exception.ValidationException
 import com.knowlet.domain.model.DemoEntity
 import java.util.UUID
 
@@ -57,7 +57,7 @@ class DemoEntityFactory {
             }
 
             if (errors.isNotEmpty()) {
-                throw InvalidDemoEntityDataException(
+                throw ValidationException(
                     message = "Invalid demo entity data"
                 )
             }
