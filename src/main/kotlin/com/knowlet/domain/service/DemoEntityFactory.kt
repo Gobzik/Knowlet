@@ -58,29 +58,9 @@ class DemoEntityFactory {
 
             if (errors.isNotEmpty()) {
                 throw InvalidDemoEntityDataException(
-                    message = "Invalid demo entity data",
-                    errors = errors
+                    message = "Invalid demo entity data"
                 )
             }
-        }
-
-        fun reconstitute(
-            id: UUID,
-            description: String,
-            longDescription: String,
-            demoPath: String,
-            authIntegrated: Boolean = false,
-            canInjectAuth: Boolean = false,
-            ): DemoEntity {
-
-            return DemoEntity(
-                id = id,
-                description = description,
-                longDescription = longDescription,
-                demoPath = demoPath,
-                authIntegrated = authIntegrated,
-                canInjectAuth = canInjectAuth,
-            )
         }
     }
 }

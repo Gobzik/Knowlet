@@ -1,20 +1,16 @@
 package com.knowlet.presentation.controller
 
 import com.knowlet.application.port.input.CreateDemoEntityUseCase
+import com.knowlet.application.port.input.DeleteDemoEntityUseCase
 import com.knowlet.application.port.input.GetDemoEntityUseCase
-import com.knowlet.application.port.input.UpdateDemoEntityAuthIntegrationUseCase
-import com.knowlet.application.service.GetDemoEntityService
 import com.knowlet.presentation.dto.CreateDemoEntityRequest
 import com.knowlet.presentation.dto.DemoEntityListResponse
 import com.knowlet.presentation.dto.DemoEntityResponse
-import com.knowlet.presentation.dto.UpdateDemoEntityAuthRequest
-import com.knowlet.presentation.mapper.DemoEntityMapper
 import jakarta.validation.Valid
 import org.springframework.http.HttpStatus
 import org.springframework.http.ResponseEntity
 import org.springframework.web.bind.annotation.DeleteMapping
 import org.springframework.web.bind.annotation.GetMapping
-import org.springframework.web.bind.annotation.PatchMapping
 import org.springframework.web.bind.annotation.PathVariable
 import org.springframework.web.bind.annotation.PostMapping
 import org.springframework.web.bind.annotation.RequestBody
@@ -30,7 +26,7 @@ import java.util.UUID
 class DemoEntityController(
     private val createDemoEntityUseCase: CreateDemoEntityUseCase,
     private val getDemoEntityUseCase: GetDemoEntityUseCase,
-    private val updateDemoEntityAuthIntegrationUseCase: UpdateDemoEntityAuthIntegrationUseCase
+    private val deleteDemoEntityUseCase: DeleteDemoEntityUseCase
 ) {
 
     @PostMapping
@@ -90,31 +86,6 @@ class DemoEntityController(
         return ResponseEntity.ok(response)
     }
 
-    @PatchMapping("/{id}/auth-integration")
-    fun updateAuthIntegration(
-        @PathVariable id: UUID,
-        @Valid @RequestBody request: UpdateDemoEntityAuthRequest
-    ): ResponseEntity<DemoEntityResponse> {
-
-        val command = request.toCommand(id)
-        val updatedEntity = updateDemoEntityAuthIntegrationUseCase.execute(command)
-        val response = DemoEntityMapper.toResponse(updatedEntity)
-
-        return ResponseEntity.ok(response)
-    }
-
-    @GetMapping("/view-patchable")
-    fun getViewPatchableDemoEntities(): ResponseEntity<List<DemoEntityResponse>> {
-
-        val service = getDemoEntityUseCase as? GetDemoEntityService
-            ?: throw IllegalStateException("GetDemoEntityUseCase implementation not found")
-
-        val patchableEntities = service.getViewPatchable()
-        val responses = DemoEntityMapper.toResponseList(patchableEntities)
-
-        return ResponseEntity.ok(responses)
-    }
-
     @RequestMapping(
         method = [RequestMethod.HEAD],
         value = ["/{id}"],
@@ -137,8 +108,7 @@ class DemoEntityController(
     fun deleteDemoEntity(
         @PathVariable id: UUID
     ): ResponseEntity<Void> {
-        // TODO: Реализовать DeleteDemoEntityUseCase
-        // deleteDemoEntityUseCase.execute(DeleteDemoEntityCommand(id))
+        deleteDemoEntityUseCase.deleteById(id)
 
         return ResponseEntity
             .status(HttpStatus.NO_CONTENT)
