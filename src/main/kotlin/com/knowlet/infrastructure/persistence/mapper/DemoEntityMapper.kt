@@ -2,8 +2,10 @@ package com.knowlet.infrastructure.persistence.mapper
 
 import com.knowlet.domain.model.DemoEntity
 import com.knowlet.infrastructure.persistence.entity.DemoJpaEntity
+import org.springframework.stereotype.Component
 
-object DemoEntityMapper {
+@Component
+class DemoEntityMapper {
     fun toDomain(jpaEntity: DemoJpaEntity): DemoEntity {
         return DemoEntity(
             id = jpaEntity.id,
