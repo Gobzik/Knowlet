@@ -1,7 +1,6 @@
 package com.knowlet.application.port.output
 
 import com.knowlet.domain.model.DemoEntity
-import org.springframework.context.annotation.Bean
 import java.util.UUID
 
 

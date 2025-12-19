@@ -8,7 +8,7 @@ import com.knowlet.application.port.input.UpdateDemoEntityCommand
 import com.knowlet.application.port.input.UpdateDemoEntityUseCase
 import com.knowlet.application.port.output.DemoEntityRepositoryPort
 import com.knowlet.domain.exception.DemoEntityAlreadyExistsException
-import com.knowlet.domain.exception.DemoEntityNotFoundException
+import com.knowlet.domain.exception.EntityNotFoundException
 import com.knowlet.domain.model.DemoEntity
 import com.knowlet.domain.service.DemoEntityFactory
 import org.springframework.stereotype.Service
@@ -40,13 +40,17 @@ class DemoEntityService(
     @Transactional(readOnly = true)
     override fun getById(id: UUID): DemoEntity {
         return demoEntityRepositoryPort.findById(id)
-            ?: throw DemoEntityNotFoundException.byId(id)
+            ?: throw EntityNotFoundException(
+                "Entity with id $id not found"
+            )
     }
 
     @Transactional(readOnly = true)
     override fun getByDemoPath(demoPath: String): DemoEntity {
         return demoEntityRepositoryPort.findByDemoPath(demoPath)
-            ?: throw DemoEntityNotFoundException.byDemoPath(demoPath)
+            ?: throw EntityNotFoundException(
+                "Entity with demoPath $demoPath not found"
+            )
     }
 
     @Transactional(readOnly = true)

@@ -5,13 +5,13 @@ import com.knowlet.domain.model.DemoEntity
 
 data class DemoEntityListResponse(
 
-    @JsonProperty("data")
+    @param:JsonProperty("data")
     val data: List<DemoEntityResponse>,
 
-    @JsonProperty("meta")
+    @param:JsonProperty("meta")
     val meta: MetaData,
 
-    @JsonProperty("_links")
+    @param:JsonProperty("_links")
     val links: Map<String, DemoEntityResponse.Link> = emptyMap(),
 ) {
     data class MetaData(
