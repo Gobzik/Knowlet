@@ -12,6 +12,14 @@ spring:
     host: localhost
     port: 6379
 
+application:
+  security:
+    jwt:
+      secret-key: iTVEOWfc3V8B2UrqrlQ0K6Vw25qE2vhNbpiLHXNabCsL5JG/lCdGJH9rRFIAgf86y7CzCQSDdY2xWbPhflgXNw==
+      expiration: 86400000
+      refresh-token:
+        expiration: 604800000
+
   h2:
     console:
       enabled: true
