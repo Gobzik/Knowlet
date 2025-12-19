@@ -1,24 +1,22 @@
 package com.knowlet.application.service
 
+import org.springframework.data.redis.core.StringRedisTemplate
 import org.springframework.stereotype.Service
-import java.util.concurrent.ConcurrentHashMap
-
+import java.time.Duration
 
 @Service
-class TokenBlacklistService {
-    // Key: Token string, Value: Expiration timestamp (Long)
-    private val blacklist: ConcurrentHashMap<String, Long> = ConcurrentHashMap()
+class TokenBlacklistService(
+    private val redisTemplate: StringRedisTemplate
+) {
+
+    private val blacklistKey = "blacklist:tokens"
 
     fun blacklistToken(token: String, expirationTimeMillis: Long) {
-        blacklist[token] = expirationTimeMillis
+        val ttl = Duration.ofMillis(expirationTimeMillis - System.currentTimeMillis())
+        redisTemplate.opsForValue().set("$blacklistKey:$token", "blacklisted", ttl)
     }
 
     fun isBlacklisted(token: String): Boolean {
-        blacklist.forEach { (key, value) ->
-            if (value < System.currentTimeMillis()) {
-                blacklist.remove(key)
-            }
-        }
-        return blacklist.containsKey(token)
+        return redisTemplate.hasKey("$blacklistKey:$token")
     }
 }
