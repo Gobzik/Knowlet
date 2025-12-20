@@ -6,6 +6,10 @@ services:
       context: .
       dockerfile: Containerfile
     depends_on:
+      valkey:
+        restart: false
+        condition: service_healthy
+        required: true
       postgres:
         restart: false
         condition: service_healthy
@@ -62,7 +66,7 @@ services:
     shm_size: 128mb
     volumes:
       - type: volume
-        source: postgres_data
+        source: data
         target: /var/lib/postgresql/data
         read_only: false
 
@@ -199,6 +203,26 @@ services:
         source: minio_data
         target: /data
 
+  valkey:
+    image: docker.io/valkey/valkey:9-alpine
+    command: valkey-server --appendonly yes
+    healthcheck:
+      test: ["CMD", "valkey-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      start_period: 5s
+      start_interval: 2s
+      retries: 5
+    networks:
+      - default
+    restart: unless-stopped
+    shm_size: 4mb
+    volumes:
+      - type: volume
+        source: valkey_data
+        target: /data
+        read_only: false
+
 
 networks:
   default:
@@ -215,6 +239,7 @@ volumes:
   pgadmin_data:
   rabbitmq_data:
   minio_data:
+  valkey_data:
 
 
 configs:
