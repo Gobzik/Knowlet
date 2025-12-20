@@ -178,4 +178,91 @@ class AuthServiceTest {
 
         verify { tokenBlacklistService.blacklistToken(accessToken, expirationDate.time) }
     }
+
+    @Test
+    fun `login should update last seen when authentication succeeds`() {
+        val request = LoginRequestDto(
+            identifier = "testuser",
+            password = "password123"
+        )
+
+        val user = User(
+            username = "testuser",
+            firstName = "Test",
+            lastName = "User",
+            email = "test@example.com",
+            phone = "+1234567890",
+            birthday = LocalDate.of(1990, 1, 1),
+            lastSeen = LocalDateTime.now().minusDays(1),
+            id = UUID.randomUUID()
+        )
+
+        every { userRepository.findByUsername("testuser") } returns user
+        every { authenticationManager.authenticate(any<UsernamePasswordAuthenticationToken>()) } returns mockk()
+        every { userRepository.save(any()) } returns user
+        every { jwtService.generateToken(user) } returns "access_token"
+        every { jwtService.generateRefreshToken(user) } returns "refresh_token"
+
+        authService.login(request)
+
+        verify { userRepository.save(any()) } // Should save updated user with new lastSeen
+    }
+
+    @Test
+    fun `login should find user by email when username not found`() {
+        val request = LoginRequestDto(
+            identifier = "test@example.com",
+            password = "password123"
+        )
+
+        val user = User(
+            username = "testuser",
+            firstName = "Test",
+            lastName = "User",
+            email = "test@example.com",
+            phone = "+1234567890",
+            birthday = LocalDate.of(1990, 1, 1),
+            lastSeen = LocalDateTime.now(),
+            id = UUID.randomUUID()
+        )
+
+        every { userRepository.findByUsername("test@example.com") } returns null
+        every { userRepository.findByEmail("test@example.com") } returns user
+        every { authenticationManager.authenticate(any<UsernamePasswordAuthenticationToken>()) } returns mockk()
+        every { userRepository.save(any()) } returns user
+        every { jwtService.generateToken(user) } returns "access_token"
+        every { jwtService.generateRefreshToken(user) } returns "refresh_token"
+
+        val result = authService.login(request)
+
+        assertThat(result.accessToken).isEqualTo("access_token")
+        verify { userRepository.findByEmail("test@example.com") }
+    }
+
+    @Test
+    fun `refreshToken should throw exception when token is invalid`() {
+        val refreshToken = "invalid_refresh_token"
+        val username = "testuser"
+
+        every { jwtService.extractUsername(refreshToken) } returns username
+        every { userRepository.findByUsername(username) } returns mockk()
+        every { jwtService.isTokenValid(refreshToken, any()) } returns false
+
+        assertThrows<RuntimeException> {
+            authService.refreshToken(refreshToken)
+        }
+    }
+
+    @Test
+    fun `refreshToken should throw exception when user not found`() {
+        val refreshToken = "refresh_token"
+        val username = "nonexistent"
+
+        every { jwtService.extractUsername(refreshToken) } returns username
+        every { userRepository.findByUsername(username) } returns null
+
+        assertThrows<UsernameNotFoundException> {
+            authService.refreshToken(refreshToken)
+        }
+    }
 }
