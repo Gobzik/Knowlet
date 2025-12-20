@@ -7,7 +7,10 @@ import com.knowlet.presentation.dto.RegisterRequestDto
 
 interface AuthUseCase {
     fun register(request: RegisterRequestDto): User
+
     fun login(request: LoginRequestDto): AuthResponseDto
+
     fun refreshToken(refreshToken: String): AuthResponseDto
+
     fun logout(accessToken: String)
 }

@@ -3,7 +3,7 @@ package com.knowlet.domain.model
 import java.time.LocalDateTime
 import java.util.UUID
 
-data class PublicationEntity(
+data class Publication(
     val id: UUID,
     val name: String,
     val createdAt: LocalDateTime = LocalDateTime.now(),
@@ -13,4 +13,3 @@ data class PublicationEntity(
     val demoId: UUID,
     val authorId: UUID,
 )
-

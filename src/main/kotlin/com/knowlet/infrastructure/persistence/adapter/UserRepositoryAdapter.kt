@@ -28,7 +28,5 @@ class UserRepositoryAdapter(
             mapper.toDomain(it)
         }
 
-    override fun findByEmail(email: String): User? {
-        return jpaRepository.findByEmail(email)?.let { mapper.toDomain(it) }
-    }
+    override fun findByEmail(email: String): User? = jpaRepository.findByEmail(email)?.let { mapper.toDomain(it) }
 }

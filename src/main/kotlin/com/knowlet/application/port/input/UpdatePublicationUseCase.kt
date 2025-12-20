@@ -1,10 +1,10 @@
 package com.knowlet.application.port.input
 
-import com.knowlet.domain.model.PublicationEntity
+import com.knowlet.domain.model.Publication
 import java.util.UUID
 
 interface UpdatePublicationUseCase {
-    fun updatePublication(command: UpdatePublicationCommand): PublicationEntity
+    fun updatePublication(command: UpdatePublicationCommand): Publication
 }
 
 data class UpdatePublicationCommand(

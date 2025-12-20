@@ -12,23 +12,23 @@ import java.time.LocalDateTime
 import java.util.*
 
 class UserPresentationMapperTest {
-
     private val mapper = UserPresentationMapper()
 
     @Test
     fun `toResponseDto should map User to UserResponseDto correctly`() {
-        val user = User(
-            username = "testuser",
-            firstName = "Test",
-            lastName = "User",
-            email = "test@example.com",
-            phone = "+1234567890",
-            birthday = LocalDate.of(1990, 1, 1),
-            lastSeen = LocalDateTime.of(2023, 12, 20, 10, 0),
-            id = UUID.randomUUID(),
-            createdAt = LocalDateTime.of(2023, 1, 1, 0, 0),
-            deletedAt = null
-        )
+        val user =
+            User(
+                username = "testuser",
+                firstName = "Test",
+                lastName = "User",
+                email = "test@example.com",
+                phone = "+1234567890",
+                birthday = LocalDate.of(1990, 1, 1),
+                lastSeen = LocalDateTime.of(2023, 12, 20, 10, 0),
+                id = UUID.randomUUID(),
+                createdAt = LocalDateTime.of(2023, 1, 1, 0, 0),
+                deletedAt = null,
+            )
 
         val result = mapper.toResponseDto(user)
 
@@ -46,14 +46,15 @@ class UserPresentationMapperTest {
 
     @Test
     fun `toCreateCommand should map CreateUserRequestDto to CreateUserCommand correctly`() {
-        val dto = CreateUserRequestDto(
-            username = "testuser",
-            firstName = "Test",
-            lastName = "User",
-            email = "test@example.com",
-            phone = "+1234567890",
-            birthday = LocalDate.of(1990, 1, 1)
-        )
+        val dto =
+            CreateUserRequestDto(
+                username = "testuser",
+                firstName = "Test",
+                lastName = "User",
+                email = "test@example.com",
+                phone = "+1234567890",
+                birthday = LocalDate.of(1990, 1, 1),
+            )
 
         val result = mapper.toCreateCommand(dto)
 
@@ -67,11 +68,12 @@ class UserPresentationMapperTest {
 
     @Test
     fun `toUpdateCommand should map UpdateUserRequestDto to UpdateUserCommand correctly`() {
-        val dto = UpdateUserRequestDto(
-            firstName = "Updated",
-            lastName = "User",
-            phone = "+0987654321"
-        )
+        val dto =
+            UpdateUserRequestDto(
+                firstName = "Updated",
+                lastName = "User",
+                phone = "+0987654321",
+            )
 
         val result = mapper.toUpdateCommand(dto)
 
@@ -84,18 +86,19 @@ class UserPresentationMapperTest {
     @Test
     fun `toResponseDto should handle deleted user correctly`() {
         val deletedAt = LocalDateTime.of(2023, 12, 20, 12, 0)
-        val user = User(
-            username = "testuser",
-            firstName = "Test",
-            lastName = "User",
-            email = "test@example.com",
-            phone = "+1234567890",
-            birthday = LocalDate.of(1990, 1, 1),
-            lastSeen = LocalDateTime.of(2023, 12, 20, 10, 0),
-            id = UUID.randomUUID(),
-            createdAt = LocalDateTime.of(2023, 1, 1, 0, 0),
-            deletedAt = deletedAt
-        )
+        val user =
+            User(
+                username = "testuser",
+                firstName = "Test",
+                lastName = "User",
+                email = "test@example.com",
+                phone = "+1234567890",
+                birthday = LocalDate.of(1990, 1, 1),
+                lastSeen = LocalDateTime.of(2023, 12, 20, 10, 0),
+                id = UUID.randomUUID(),
+                createdAt = LocalDateTime.of(2023, 1, 1, 0, 0),
+                deletedAt = deletedAt,
+            )
 
         val result = mapper.toResponseDto(user)
 

@@ -8,7 +8,6 @@ import org.junit.jupiter.api.Test
 import java.time.LocalDate
 
 class AuthDtoValidationTest {
-
     private lateinit var validator: Validator
 
     @BeforeEach
@@ -19,15 +18,16 @@ class AuthDtoValidationTest {
 
     @Test
     fun `RegisterRequestDto should validate successfully with valid data`() {
-        val dto = RegisterRequestDto(
-            username = "testuser",
-            firstName = "Test",
-            lastName = "User",
-            email = "test@example.com",
-            phone = "+1234567890",
-            birthday = LocalDate.of(1990, 1, 1),
-            password = "password123"
-        )
+        val dto =
+            RegisterRequestDto(
+                username = "testuser",
+                firstName = "Test",
+                lastName = "User",
+                email = "test@example.com",
+                phone = "+1234567890",
+                birthday = LocalDate.of(1990, 1, 1),
+                password = "password123",
+            )
 
         val violations = validator.validate(dto)
 
@@ -36,15 +36,16 @@ class AuthDtoValidationTest {
 
     @Test
     fun `RegisterRequestDto should fail validation with blank username`() {
-        val dto = RegisterRequestDto(
-            username = "",
-            firstName = "Test",
-            lastName = "User",
-            email = "test@example.com",
-            phone = "+1234567890",
-            birthday = LocalDate.of(1990, 1, 1),
-            password = "password123"
-        )
+        val dto =
+            RegisterRequestDto(
+                username = "",
+                firstName = "Test",
+                lastName = "User",
+                email = "test@example.com",
+                phone = "+1234567890",
+                birthday = LocalDate.of(1990, 1, 1),
+                password = "password123",
+            )
 
         val violations = validator.validate(dto)
 
@@ -54,15 +55,16 @@ class AuthDtoValidationTest {
 
     @Test
     fun `RegisterRequestDto should fail validation with invalid email`() {
-        val dto = RegisterRequestDto(
-            username = "testuser",
-            firstName = "Test",
-            lastName = "User",
-            email = "invalid-email",
-            phone = "+1234567890",
-            birthday = LocalDate.of(1990, 1, 1),
-            password = "password123"
-        )
+        val dto =
+            RegisterRequestDto(
+                username = "testuser",
+                firstName = "Test",
+                lastName = "User",
+                email = "invalid-email",
+                phone = "+1234567890",
+                birthday = LocalDate.of(1990, 1, 1),
+                password = "password123",
+            )
 
         val violations = validator.validate(dto)
 
@@ -72,15 +74,16 @@ class AuthDtoValidationTest {
 
     @Test
     fun `RegisterRequestDto should fail validation with short password`() {
-        val dto = RegisterRequestDto(
-            username = "testuser",
-            firstName = "Test",
-            lastName = "User",
-            email = "test@example.com",
-            phone = "+1234567890",
-            birthday = LocalDate.of(1990, 1, 1),
-            password = "123"
-        )
+        val dto =
+            RegisterRequestDto(
+                username = "testuser",
+                firstName = "Test",
+                lastName = "User",
+                email = "test@example.com",
+                phone = "+1234567890",
+                birthday = LocalDate.of(1990, 1, 1),
+                password = "123",
+            )
 
         val violations = validator.validate(dto)
 
@@ -90,10 +93,11 @@ class AuthDtoValidationTest {
 
     @Test
     fun `LoginRequestDto should validate successfully with valid data`() {
-        val dto = LoginRequestDto(
-            identifier = "testuser",
-            password = "password123"
-        )
+        val dto =
+            LoginRequestDto(
+                identifier = "testuser",
+                password = "password123",
+            )
 
         val violations = validator.validate(dto)
 
@@ -102,10 +106,11 @@ class AuthDtoValidationTest {
 
     @Test
     fun `LoginRequestDto should fail validation with blank identifier`() {
-        val dto = LoginRequestDto(
-            identifier = "",
-            password = "password123"
-        )
+        val dto =
+            LoginRequestDto(
+                identifier = "",
+                password = "password123",
+            )
 
         val violations = validator.validate(dto)
 

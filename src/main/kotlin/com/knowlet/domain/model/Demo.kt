@@ -3,7 +3,7 @@ package com.knowlet.domain.model
 import java.time.LocalDateTime
 import java.util.UUID
 
-data class DemoEntity(
+data class Demo(
     val id: UUID,
     val description: String,
     val longDescription: String,

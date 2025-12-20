@@ -18,7 +18,7 @@ class JwtService(
     @Value("\${application.security.jwt.expiration}")
     private val jwtExpiration: Long,
     @Value("\${application.security.jwt.refresh-token.expiration}")
-    private val refreshExpiration: Long
+    private val refreshExpiration: Long,
 ) {
     private fun getSigningKey(): Key {
         val keyBytes = Decoders.BASE64.decode(secretKey)
@@ -27,36 +27,37 @@ class JwtService(
 
     fun extractUsername(token: String): String = extractClaim(token, Claims::getSubject)
 
-    fun <T> extractClaim(token: String, claimsResolver: (Claims) -> T): T {
+    fun <T> extractClaim(
+        token: String,
+        claimsResolver: (Claims) -> T,
+    ): T {
         val claims = extractAllClaims(token)
         return claimsResolver(claims)
     }
 
-    private fun extractAllClaims(token: String): Claims {
-        return Jwts
+    private fun extractAllClaims(token: String): Claims =
+        Jwts
             .parser()
             .setSigningKey(getSigningKey())
             .build()
             .parseClaimsJws(token)
             .body
-    }
 
     fun generateToken(userDetails: UserDetails): String = generateToken(mapOf(), userDetails)
 
-    fun generateToken(extraClaims: Map<String, Any>, userDetails: UserDetails): String {
-        return buildToken(extraClaims, userDetails, jwtExpiration)
-    }
+    fun generateToken(
+        extraClaims: Map<String, Any>,
+        userDetails: UserDetails,
+    ): String = buildToken(extraClaims, userDetails, jwtExpiration)
 
-    fun generateRefreshToken(userDetails: UserDetails): String {
-        return buildToken(mapOf(), userDetails, refreshExpiration)
-    }
+    fun generateRefreshToken(userDetails: UserDetails): String = buildToken(mapOf(), userDetails, refreshExpiration)
 
     private fun buildToken(
         extraClaims: Map<String, Any>,
         userDetails: UserDetails,
-        expiration: Long
-    ): String {
-        return Jwts
+        expiration: Long,
+    ): String =
+        Jwts
             .builder()
             .setClaims(extraClaims)
             .setSubject(userDetails.username)
@@ -64,9 +65,11 @@ class JwtService(
             .setExpiration(Date(System.currentTimeMillis() + expiration))
             .signWith(getSigningKey(), SignatureAlgorithm.HS256)
             .compact()
-    }
 
-    fun isTokenValid(token: String, userDetails: UserDetails): Boolean {
+    fun isTokenValid(
+        token: String,
+        userDetails: UserDetails,
+    ): Boolean {
         val username = extractUsername(token)
         return (username == userDetails.username && !isTokenExpired(token))
     }

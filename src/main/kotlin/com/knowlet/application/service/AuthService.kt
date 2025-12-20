@@ -26,28 +26,29 @@ class AuthService(
     private val passwordEncoder: PasswordEncoder,
     private val jwtService: JwtService,
     private val authenticationManager: AuthenticationManager,
-    private val tokenBlacklistService: TokenBlacklistService
+    private val tokenBlacklistService: TokenBlacklistService,
 ) : AuthUseCase {
-
     override fun register(request: RegisterRequestDto): User {
-        val newUser = User(
-            username = request.username,
-            firstName = request.firstName,
-            lastName = request.lastName,
-            email = request.email,
-            phone = request.phone,
-            birthday = request.birthday,
-            lastSeen = LocalDateTime.now(),
-            passwordHash = request.password,
-        )
+        val newUser =
+            User(
+                username = request.username,
+                firstName = request.firstName,
+                lastName = request.lastName,
+                email = request.email,
+                phone = request.phone,
+                birthday = request.birthday,
+                lastSeen = LocalDateTime.now(),
+                passwordHash = request.password,
+            )
         val savedUser = userRepository.save(newUser)
 
         val hashedPassword = passwordEncoder.encode(request.password)
-        val userPassword = UserPasswordJpaEntity(
-            id = UUID.randomUUID(),
-            userId = savedUser.id,
-            passwordHash = hashedPassword
-        )
+        val userPassword =
+            UserPasswordJpaEntity(
+                id = UUID.randomUUID(),
+                userId = savedUser.id,
+                passwordHash = hashedPassword,
+            )
         userPasswordRepository.save(userPassword)
 
         return savedUser
@@ -56,19 +57,18 @@ class AuthService(
     override fun login(request: LoginRequestDto): AuthResponseDto {
         val key = request.identifier
 
-
-        val user = userRepository.findByUsername(request.identifier)
-            ?: userRepository.findByEmail(request.identifier)
-            ?: throw UsernameNotFoundException("User not found")
+        val user =
+            userRepository.findByUsername(request.identifier)
+                ?: userRepository.findByEmail(request.identifier)
+                ?: throw UsernameNotFoundException("User not found")
 
         try {
             authenticationManager.authenticate(
                 UsernamePasswordAuthenticationToken(
                     user.username,
-                    request.password
-                )
+                    request.password,
+                ),
             )
-
 
             val updatedUser = user.copy(lastSeen = LocalDateTime.now())
             userRepository.save(updatedUser)
@@ -77,7 +77,6 @@ class AuthService(
             val refreshToken = jwtService.generateRefreshToken(user)
 
             return AuthResponseDto(accessToken, refreshToken)
-
         } catch (e: Exception) {
             throw RuntimeException("Invalid credentials")
         }
@@ -85,8 +84,9 @@ class AuthService(
 
     override fun refreshToken(refreshToken: String): AuthResponseDto {
         val username = jwtService.extractUsername(refreshToken)
-        val user = userRepository.findByUsername(username)
-            ?: throw UsernameNotFoundException("User not found")
+        val user =
+            userRepository.findByUsername(username)
+                ?: throw UsernameNotFoundException("User not found")
 
         if (jwtService.isTokenValid(refreshToken, user)) {
             val newAccessToken = jwtService.generateToken(user)

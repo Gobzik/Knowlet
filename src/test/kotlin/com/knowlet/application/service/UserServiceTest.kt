@@ -15,7 +15,6 @@ import java.time.LocalDateTime
 import java.util.*
 
 class UserServiceTest {
-
     private lateinit var userRepository: UserRepositoryPort
     private lateinit var userService: UserService
 
@@ -27,25 +26,27 @@ class UserServiceTest {
 
     @Test
     fun `createUser should create and save new user`() {
-        val command = UserUseCase.CreateUserCommand(
-            username = "testuser",
-            firstName = "Test",
-            lastName = "User",
-            email = "test@example.com",
-            phone = "+1234567890",
-            birthday = LocalDate.of(1990, 1, 1)
-        )
+        val command =
+            UserUseCase.CreateUserCommand(
+                username = "testuser",
+                firstName = "Test",
+                lastName = "User",
+                email = "test@example.com",
+                phone = "+1234567890",
+                birthday = LocalDate.of(1990, 1, 1),
+            )
 
-        val savedUser = User(
-            username = "testuser",
-            firstName = "Test",
-            lastName = "User",
-            email = "test@example.com",
-            phone = "+1234567890",
-            birthday = LocalDate.of(1990, 1, 1),
-            lastSeen = LocalDateTime.now(),
-            id = UUID.randomUUID()
-        )
+        val savedUser =
+            User(
+                username = "testuser",
+                firstName = "Test",
+                lastName = "User",
+                email = "test@example.com",
+                phone = "+1234567890",
+                birthday = LocalDate.of(1990, 1, 1),
+                lastSeen = LocalDateTime.now(),
+                id = UUID.randomUUID(),
+            )
 
         every { userRepository.save(any()) } returns savedUser
 
@@ -60,16 +61,17 @@ class UserServiceTest {
     @Test
     fun `getUserById should return user when found`() {
         val userId = UUID.randomUUID()
-        val user = User(
-            username = "testuser",
-            firstName = "Test",
-            lastName = "User",
-            email = "test@example.com",
-            phone = "+1234567890",
-            birthday = LocalDate.of(1990, 1, 1),
-            lastSeen = LocalDateTime.now(),
-            id = userId
-        )
+        val user =
+            User(
+                username = "testuser",
+                firstName = "Test",
+                lastName = "User",
+                email = "test@example.com",
+                phone = "+1234567890",
+                birthday = LocalDate.of(1990, 1, 1),
+                lastSeen = LocalDateTime.now(),
+                id = userId,
+            )
 
         every { userRepository.findById(userId) } returns user
 
@@ -94,30 +96,33 @@ class UserServiceTest {
     @Test
     fun `updateUser should update and save user`() {
         val userId = UUID.randomUUID()
-        val existingUser = User(
-            username = "testuser",
-            firstName = "OldFirst",
-            lastName = "OldLast",
-            email = "test@example.com",
-            phone = "1234567890",
-            birthday = LocalDate.of(1990, 1, 1),
-            lastSeen = LocalDateTime.now().minusDays(1),
-            id = userId
-        )
+        val existingUser =
+            User(
+                username = "testuser",
+                firstName = "OldFirst",
+                lastName = "OldLast",
+                email = "test@example.com",
+                phone = "1234567890",
+                birthday = LocalDate.of(1990, 1, 1),
+                lastSeen = LocalDateTime.now().minusDays(1),
+                id = userId,
+            )
 
-        val command = UserUseCase.UpdateUserCommand(
-            firstName = "NewFirst",
-            lastName = "NewLast",
-            phone = "+0987654321",
-            lastSeen = LocalDateTime.now()
-        )
+        val command =
+            UserUseCase.UpdateUserCommand(
+                firstName = "NewFirst",
+                lastName = "NewLast",
+                phone = "+0987654321",
+                lastSeen = LocalDateTime.now(),
+            )
 
-        val updatedUser = existingUser.copy(
-            firstName = "NewFirst",
-            lastName = "NewLast",
-            phone = "+0987654321",
-            lastSeen = command.lastSeen!!
-        )
+        val updatedUser =
+            existingUser.copy(
+                firstName = "NewFirst",
+                lastName = "NewLast",
+                phone = "+0987654321",
+                lastSeen = command.lastSeen!!,
+            )
 
         every { userRepository.findById(userId) } returns existingUser
         every { userRepository.save(any()) } returns updatedUser
@@ -134,11 +139,12 @@ class UserServiceTest {
     @Test
     fun `updateUser should throw exception when user not found`() {
         val userId = UUID.randomUUID()
-        val command = UserUseCase.UpdateUserCommand(
-            firstName = "NewFirst",
-            lastName = "NewLast",
-            phone = "+0987654321"
-        )
+        val command =
+            UserUseCase.UpdateUserCommand(
+                firstName = "NewFirst",
+                lastName = "NewLast",
+                phone = "+0987654321",
+            )
 
         every { userRepository.findById(userId) } returns null
 
@@ -150,16 +156,17 @@ class UserServiceTest {
     @Test
     fun `deleteUser should soft delete active user`() {
         val userId = UUID.randomUUID()
-        val user = User(
-            username = "testuser",
-            firstName = "Test",
-            lastName = "User",
-            email = "test@example.com",
-            phone = "+1234567890",
-            birthday = LocalDate.of(1990, 1, 1),
-            lastSeen = LocalDateTime.now(),
-            id = userId
-        )
+        val user =
+            User(
+                username = "testuser",
+                firstName = "Test",
+                lastName = "User",
+                email = "test@example.com",
+                phone = "+1234567890",
+                birthday = LocalDate.of(1990, 1, 1),
+                lastSeen = LocalDateTime.now(),
+                id = userId,
+            )
 
         every { userRepository.findById(userId) } returns user
         every { userRepository.save(any()) } returns user.copy(deletedAt = LocalDateTime.now())
@@ -183,28 +190,30 @@ class UserServiceTest {
 
     @Test
     fun `getAllUsers should return only active users`() {
-        val activeUser = User(
-            username = "active",
-            firstName = "Active",
-            lastName = "User",
-            email = "active@example.com",
-            phone = "+1234567890",
-            birthday = LocalDate.of(1990, 1, 1),
-            lastSeen = LocalDateTime.now(),
-            id = UUID.randomUUID()
-        )
+        val activeUser =
+            User(
+                username = "active",
+                firstName = "Active",
+                lastName = "User",
+                email = "active@example.com",
+                phone = "+1234567890",
+                birthday = LocalDate.of(1990, 1, 1),
+                lastSeen = LocalDateTime.now(),
+                id = UUID.randomUUID(),
+            )
 
-        val deletedUser = User(
-            username = "deleted",
-            firstName = "Deleted",
-            lastName = "User",
-            email = "deleted@example.com",
-            phone = "+0987654321",
-            birthday = LocalDate.of(1990, 1, 1),
-            lastSeen = LocalDateTime.now(),
-            deletedAt = LocalDateTime.now(),
-            id = UUID.randomUUID()
-        )
+        val deletedUser =
+            User(
+                username = "deleted",
+                firstName = "Deleted",
+                lastName = "User",
+                email = "deleted@example.com",
+                phone = "+0987654321",
+                birthday = LocalDate.of(1990, 1, 1),
+                lastSeen = LocalDateTime.now(),
+                deletedAt = LocalDateTime.now(),
+                id = UUID.randomUUID(),
+            )
 
         every { userRepository.findAll() } returns listOf(activeUser, deletedUser)
 
@@ -218,31 +227,34 @@ class UserServiceTest {
     @Test
     fun `updateUser should handle lastSeen update correctly`() {
         val userId = UUID.randomUUID()
-        val existingUser = User(
-            username = "testuser",
-            firstName = "OldFirst",
-            lastName = "OldLast",
-            email = "test@example.com",
-            phone = "1234567890",
-            birthday = LocalDate.of(1990, 1, 1),
-            lastSeen = LocalDateTime.now().minusDays(1),
-            id = userId
-        )
+        val existingUser =
+            User(
+                username = "testuser",
+                firstName = "OldFirst",
+                lastName = "OldLast",
+                email = "test@example.com",
+                phone = "1234567890",
+                birthday = LocalDate.of(1990, 1, 1),
+                lastSeen = LocalDateTime.now().minusDays(1),
+                id = userId,
+            )
 
         val newLastSeen = LocalDateTime.now()
-        val command = UserUseCase.UpdateUserCommand(
-            firstName = "NewFirst",
-            lastName = "NewLast",
-            phone = "+0987654321",
-            lastSeen = newLastSeen
-        )
+        val command =
+            UserUseCase.UpdateUserCommand(
+                firstName = "NewFirst",
+                lastName = "NewLast",
+                phone = "+0987654321",
+                lastSeen = newLastSeen,
+            )
 
-        val updatedUser = existingUser.copy(
-            firstName = "NewFirst",
-            lastName = "NewLast",
-            phone = "+0987654321",
-            lastSeen = newLastSeen
-        )
+        val updatedUser =
+            existingUser.copy(
+                firstName = "NewFirst",
+                lastName = "NewLast",
+                phone = "+0987654321",
+                lastSeen = newLastSeen,
+            )
 
         every { userRepository.findById(userId) } returns existingUser
         every { userRepository.save(any()) } returns updatedUser
@@ -258,28 +270,31 @@ class UserServiceTest {
     fun `updateUser should keep existing lastSeen when not provided`() {
         val userId = UUID.randomUUID()
         val existingLastSeen = LocalDateTime.now().minusHours(1)
-        val existingUser = User(
-            username = "testuser",
-            firstName = "OldFirst",
-            lastName = "OldLast",
-            email = "test@example.com",
-            phone = "1234567890",
-            birthday = LocalDate.of(1990, 1, 1),
-            lastSeen = existingLastSeen,
-            id = userId
-        )
+        val existingUser =
+            User(
+                username = "testuser",
+                firstName = "OldFirst",
+                lastName = "OldLast",
+                email = "test@example.com",
+                phone = "1234567890",
+                birthday = LocalDate.of(1990, 1, 1),
+                lastSeen = existingLastSeen,
+                id = userId,
+            )
 
-        val command = UserUseCase.UpdateUserCommand(
-            firstName = "NewFirst",
-            lastName = "NewLast",
-            phone = "+0987654321"
-        )
+        val command =
+            UserUseCase.UpdateUserCommand(
+                firstName = "NewFirst",
+                lastName = "NewLast",
+                phone = "+0987654321",
+            )
 
-        val updatedUser = existingUser.copy(
-            firstName = "NewFirst",
-            lastName = "NewLast",
-            phone = "+0987654321"
-        )
+        val updatedUser =
+            existingUser.copy(
+                firstName = "NewFirst",
+                lastName = "NewLast",
+                phone = "+0987654321",
+            )
 
         every { userRepository.findById(userId) } returns existingUser
         every { userRepository.save(any()) } returns updatedUser
@@ -294,17 +309,18 @@ class UserServiceTest {
     @Test
     fun `deleteUser should not delete already deleted user`() {
         val userId = UUID.randomUUID()
-        val deletedUser = User(
-            username = "testuser",
-            firstName = "Test",
-            lastName = "User",
-            email = "test@example.com",
-            phone = "+1234567890",
-            birthday = LocalDate.of(1990, 1, 1),
-            lastSeen = LocalDateTime.now(),
-            deletedAt = LocalDateTime.now().minusDays(1),
-            id = userId
-        )
+        val deletedUser =
+            User(
+                username = "testuser",
+                firstName = "Test",
+                lastName = "User",
+                email = "test@example.com",
+                phone = "+1234567890",
+                birthday = LocalDate.of(1990, 1, 1),
+                lastSeen = LocalDateTime.now(),
+                deletedAt = LocalDateTime.now().minusDays(1),
+                id = userId,
+            )
 
         every { userRepository.findById(userId) } returns deletedUser
 
@@ -326,29 +342,31 @@ class UserServiceTest {
 
     @Test
     fun `getAllUsers should filter out all deleted users`() {
-        val deletedUser1 = User(
-            username = "deleted1",
-            firstName = "Deleted",
-            lastName = "User1",
-            email = "deleted1@example.com",
-            phone = "+1234567890",
-            birthday = LocalDate.of(1990, 1, 1),
-            lastSeen = LocalDateTime.now(),
-            deletedAt = LocalDateTime.now(),
-            id = UUID.randomUUID()
-        )
+        val deletedUser1 =
+            User(
+                username = "deleted1",
+                firstName = "Deleted",
+                lastName = "User1",
+                email = "deleted1@example.com",
+                phone = "+1234567890",
+                birthday = LocalDate.of(1990, 1, 1),
+                lastSeen = LocalDateTime.now(),
+                deletedAt = LocalDateTime.now(),
+                id = UUID.randomUUID(),
+            )
 
-        val deletedUser2 = User(
-            username = "deleted2",
-            firstName = "Deleted",
-            lastName = "User2",
-            email = "deleted2@example.com",
-            phone = "+0987654321",
-            birthday = LocalDate.of(1990, 1, 1),
-            lastSeen = LocalDateTime.now(),
-            deletedAt = LocalDateTime.now().minusHours(1),
-            id = UUID.randomUUID()
-        )
+        val deletedUser2 =
+            User(
+                username = "deleted2",
+                firstName = "Deleted",
+                lastName = "User2",
+                email = "deleted2@example.com",
+                phone = "+0987654321",
+                birthday = LocalDate.of(1990, 1, 1),
+                lastSeen = LocalDateTime.now(),
+                deletedAt = LocalDateTime.now().minusHours(1),
+                id = UUID.randomUUID(),
+            )
 
         every { userRepository.findAll() } returns listOf(deletedUser1, deletedUser2)
 

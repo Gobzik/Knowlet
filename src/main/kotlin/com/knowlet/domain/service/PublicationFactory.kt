@@ -1,21 +1,21 @@
 package com.knowlet.domain.service
 
 import com.knowlet.domain.exception.ValidationException
-import com.knowlet.domain.model.PublicationEntity
+import com.knowlet.domain.model.Publication
 import java.time.LocalDateTime
 import java.util.UUID
 
-class PublicationEntityFactory {
+class PublicationFactory {
     companion object {
         fun create(
             description: String,
             demoId: UUID,
             authorId: UUID,
             name: String,
-        ): PublicationEntity {
+        ): Publication {
             validate(description)
 
-            return PublicationEntity(
+            return Publication(
                 description = description,
                 demoId = demoId,
                 authorId = authorId,
@@ -39,10 +39,9 @@ class PublicationEntityFactory {
 
             if (errors.isNotEmpty()) {
                 throw ValidationException(
-                    message = "Invalid publication entity data"
+                    message = "Invalid publication entity data",
                 )
             }
         }
     }
 }
-

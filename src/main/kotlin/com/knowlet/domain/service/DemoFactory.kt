@@ -1,11 +1,11 @@
 package com.knowlet.domain.service
 
 import com.knowlet.domain.exception.ValidationException
-import com.knowlet.domain.model.DemoEntity
+import com.knowlet.domain.model.Demo
 import java.time.LocalDateTime
 import java.util.UUID
 
-class DemoEntityFactory {
+class DemoFactory {
     companion object {
         fun create(
             description: String,
@@ -15,11 +15,10 @@ class DemoEntityFactory {
             createdAt: LocalDateTime = LocalDateTime.now(),
             updatedAt: LocalDateTime = LocalDateTime.now(),
             deletedAt: LocalDateTime? = null,
-
-            ): DemoEntity {
+        ): Demo {
             validate(description, longDescription)
 
-            return DemoEntity(
+            return Demo(
                 id = UUID.randomUUID(),
                 description = description,
                 longDescription = longDescription,
@@ -53,7 +52,7 @@ class DemoEntityFactory {
 
             if (errors.isNotEmpty()) {
                 throw ValidationException(
-                    message = "Invalid demo entity data"
+                    message = "Invalid demo entity data",
                 )
             }
         }

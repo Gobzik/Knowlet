@@ -23,7 +23,6 @@ import java.time.LocalDateTime
 import java.util.*
 
 class AuthServiceTest {
-
     private lateinit var userRepository: UserRepositoryPort
     private lateinit var userPasswordRepository: UserPasswordJpaRepository
     private lateinit var passwordEncoder: PasswordEncoder
@@ -41,39 +40,42 @@ class AuthServiceTest {
         authenticationManager = mockk()
         tokenBlacklistService = mockk()
 
-        authService = AuthService(
-            userRepository,
-            userPasswordRepository,
-            passwordEncoder,
-            jwtService,
-            authenticationManager,
-            tokenBlacklistService
-        )
+        authService =
+            AuthService(
+                userRepository,
+                userPasswordRepository,
+                passwordEncoder,
+                jwtService,
+                authenticationManager,
+                tokenBlacklistService,
+            )
     }
 
     @Test
     fun `register should create new user and save password`() {
-        val request = RegisterRequestDto(
-            username = "testuser",
-            firstName = "Test",
-            lastName = "User",
-            email = "test@example.com",
-            phone = "+1234567890",
-            birthday = LocalDate.of(1990, 1, 1),
-            password = "password123"
-        )
+        val request =
+            RegisterRequestDto(
+                username = "testuser",
+                firstName = "Test",
+                lastName = "User",
+                email = "test@example.com",
+                phone = "+1234567890",
+                birthday = LocalDate.of(1990, 1, 1),
+                password = "password123",
+            )
 
-        val savedUser = User(
-            username = "testuser",
-            firstName = "Test",
-            lastName = "User",
-            email = "test@example.com",
-            phone = "+1234567890",
-            birthday = LocalDate.of(1990, 1, 1),
-            lastSeen = LocalDateTime.now(),
-            passwordHash = "password123",
-            id = UUID.randomUUID()
-        )
+        val savedUser =
+            User(
+                username = "testuser",
+                firstName = "Test",
+                lastName = "User",
+                email = "test@example.com",
+                phone = "+1234567890",
+                birthday = LocalDate.of(1990, 1, 1),
+                lastSeen = LocalDateTime.now(),
+                passwordHash = "password123",
+                id = UUID.randomUUID(),
+            )
 
         every { userRepository.save(any()) } returns savedUser
         every { passwordEncoder.encode("password123") } returns "hashedpassword"
@@ -90,21 +92,23 @@ class AuthServiceTest {
 
     @Test
     fun `login should authenticate user and return tokens`() {
-        val request = LoginRequestDto(
-            identifier = "testuser",
-            password = "password123"
-        )
+        val request =
+            LoginRequestDto(
+                identifier = "testuser",
+                password = "password123",
+            )
 
-        val user = User(
-            username = "testuser",
-            firstName = "Test",
-            lastName = "User",
-            email = "test@example.com",
-            phone = "+1234567890",
-            birthday = LocalDate.of(1990, 1, 1),
-            lastSeen = LocalDateTime.now(),
-            id = UUID.randomUUID()
-        )
+        val user =
+            User(
+                username = "testuser",
+                firstName = "Test",
+                lastName = "User",
+                email = "test@example.com",
+                phone = "+1234567890",
+                birthday = LocalDate.of(1990, 1, 1),
+                lastSeen = LocalDateTime.now(),
+                id = UUID.randomUUID(),
+            )
 
         every { userRepository.findByUsername("testuser") } returns user
         every { authenticationManager.authenticate(any<UsernamePasswordAuthenticationToken>()) } returns mockk()
@@ -123,10 +127,11 @@ class AuthServiceTest {
 
     @Test
     fun `login should throw exception when user not found`() {
-        val request = LoginRequestDto(
-            identifier = "nonexistent",
-            password = "password123"
-        )
+        val request =
+            LoginRequestDto(
+                identifier = "nonexistent",
+                password = "password123",
+            )
 
         every { userRepository.findByUsername("nonexistent") } returns null
         every { userRepository.findByEmail("nonexistent") } returns null
@@ -140,16 +145,17 @@ class AuthServiceTest {
     fun `refreshToken should generate new tokens and blacklist old one`() {
         val refreshToken = "old_refresh_token"
         val username = "testuser"
-        val user = User(
-            username = "testuser",
-            firstName = "Test",
-            lastName = "User",
-            email = "test@example.com",
-            phone = "+1234567890",
-            birthday = LocalDate.of(1990, 1, 1),
-            lastSeen = LocalDateTime.now(),
-            id = UUID.randomUUID()
-        )
+        val user =
+            User(
+                username = "testuser",
+                firstName = "Test",
+                lastName = "User",
+                email = "test@example.com",
+                phone = "+1234567890",
+                birthday = LocalDate.of(1990, 1, 1),
+                lastSeen = LocalDateTime.now(),
+                id = UUID.randomUUID(),
+            )
 
         every { jwtService.extractUsername(refreshToken) } returns username
         every { userRepository.findByUsername(username) } returns user
@@ -181,21 +187,23 @@ class AuthServiceTest {
 
     @Test
     fun `login should update last seen when authentication succeeds`() {
-        val request = LoginRequestDto(
-            identifier = "testuser",
-            password = "password123"
-        )
+        val request =
+            LoginRequestDto(
+                identifier = "testuser",
+                password = "password123",
+            )
 
-        val user = User(
-            username = "testuser",
-            firstName = "Test",
-            lastName = "User",
-            email = "test@example.com",
-            phone = "+1234567890",
-            birthday = LocalDate.of(1990, 1, 1),
-            lastSeen = LocalDateTime.now().minusDays(1),
-            id = UUID.randomUUID()
-        )
+        val user =
+            User(
+                username = "testuser",
+                firstName = "Test",
+                lastName = "User",
+                email = "test@example.com",
+                phone = "+1234567890",
+                birthday = LocalDate.of(1990, 1, 1),
+                lastSeen = LocalDateTime.now().minusDays(1),
+                id = UUID.randomUUID(),
+            )
 
         every { userRepository.findByUsername("testuser") } returns user
         every { authenticationManager.authenticate(any<UsernamePasswordAuthenticationToken>()) } returns mockk()
@@ -210,21 +218,23 @@ class AuthServiceTest {
 
     @Test
     fun `login should find user by email when username not found`() {
-        val request = LoginRequestDto(
-            identifier = "test@example.com",
-            password = "password123"
-        )
+        val request =
+            LoginRequestDto(
+                identifier = "test@example.com",
+                password = "password123",
+            )
 
-        val user = User(
-            username = "testuser",
-            firstName = "Test",
-            lastName = "User",
-            email = "test@example.com",
-            phone = "+1234567890",
-            birthday = LocalDate.of(1990, 1, 1),
-            lastSeen = LocalDateTime.now(),
-            id = UUID.randomUUID()
-        )
+        val user =
+            User(
+                username = "testuser",
+                firstName = "Test",
+                lastName = "User",
+                email = "test@example.com",
+                phone = "+1234567890",
+                birthday = LocalDate.of(1990, 1, 1),
+                lastSeen = LocalDateTime.now(),
+                id = UUID.randomUUID(),
+            )
 
         every { userRepository.findByUsername("test@example.com") } returns null
         every { userRepository.findByEmail("test@example.com") } returns user

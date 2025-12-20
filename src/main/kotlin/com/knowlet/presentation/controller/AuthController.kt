@@ -12,11 +12,12 @@ import org.springframework.web.bind.annotation.*
 @RestController
 @RequestMapping("/api/v1/auth")
 class AuthController(
-    private val authUseCase: AuthUseCase
+    private val authUseCase: AuthUseCase,
 ) {
-
     @PostMapping("/register")
-    fun register(@RequestBody request: RegisterRequestDto): ResponseEntity<AuthResponseDto> {
+    fun register(
+        @RequestBody request: RegisterRequestDto,
+    ): ResponseEntity<AuthResponseDto> {
         val user = authUseCase.register(request)
         val loginRequest = LoginRequestDto(user.username, request.password)
         val response = authUseCase.login(loginRequest)
@@ -24,19 +25,25 @@ class AuthController(
     }
 
     @PostMapping("/login")
-    fun login(@RequestBody request: LoginRequestDto): ResponseEntity<AuthResponseDto> {
+    fun login(
+        @RequestBody request: LoginRequestDto,
+    ): ResponseEntity<AuthResponseDto> {
         val response = authUseCase.login(request)
         return ResponseEntity.ok(response)
     }
 
     @PostMapping("/refresh-token")
-    fun refreshToken(@RequestBody request: RefreshTokenRequestDto): ResponseEntity<AuthResponseDto> {
+    fun refreshToken(
+        @RequestBody request: RefreshTokenRequestDto,
+    ): ResponseEntity<AuthResponseDto> {
         val response = authUseCase.refreshToken(request.refreshToken)
         return ResponseEntity.ok(response)
     }
 
     @PostMapping("/logout")
-    fun logout(@RequestHeader("Authorization") authHeader: String): ResponseEntity<Void> {
+    fun logout(
+        @RequestHeader("Authorization") authHeader: String,
+    ): ResponseEntity<Void> {
         val accessToken = authHeader.substringAfter("Bearer ")
         authUseCase.logout(accessToken)
         return ResponseEntity.noContent().build()

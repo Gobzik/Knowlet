@@ -1,8 +1,8 @@
 package com.knowlet.presentation.controller
 
 import com.knowlet.application.port.input.CreatePublicationUseCase
-import com.knowlet.application.port.input.DeletePublicationCommand
 import com.knowlet.application.port.input.DeletePublicationUseCase
+import com.knowlet.application.port.input.DeletePublicationUseCase.DeletePublicationCommand
 import com.knowlet.application.port.input.GetPublicationUseCase
 import com.knowlet.application.port.input.UpdatePublicationUseCase
 import com.knowlet.presentation.dto.CreatePublicationRequest
@@ -37,7 +37,7 @@ class PublicationController(
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     fun createPublication(
-        @Valid @RequestBody request: CreatePublicationRequest
+        @Valid @RequestBody request: CreatePublicationRequest,
     ): ResponseEntity<PublicationResponse> {
         val command = request.toCommand()
         val publication = createPublicationUseCase.createPublication(command)
@@ -51,7 +51,7 @@ class PublicationController(
 
     @GetMapping("/{id}")
     fun getPublicationById(
-        @PathVariable id: UUID
+        @PathVariable id: UUID,
     ): ResponseEntity<PublicationResponse> {
         val publication = getPublicationUseCase.getById(id)
         val response = PublicationResponse.fromDomain(publication)
@@ -61,7 +61,7 @@ class PublicationController(
     @GetMapping
     fun getAllPublications(
         @RequestParam(defaultValue = "1") page: Int,
-        @RequestParam(defaultValue = "10") pageSize: Int
+        @RequestParam(defaultValue = "10") pageSize: Int,
     ): ResponseEntity<PublicationListResponse> {
         val allPublications = getPublicationUseCase.getAll()
 
@@ -69,11 +69,12 @@ class PublicationController(
         val end = minOf(start + pageSize, allPublications.size)
         val pagePublications = allPublications.subList(start.coerceAtLeast(0), end)
 
-        val response = PublicationListResponse.fromDomain(
-            publications = pagePublications,
-            page = page,
-            pageSize = pageSize
-        )
+        val response =
+            PublicationListResponse.fromDomain(
+                publications = pagePublications,
+                page = page,
+                pageSize = pageSize,
+            )
 
         return ResponseEntity.ok(response)
     }
@@ -82,7 +83,7 @@ class PublicationController(
     fun getPublicationsByAuthor(
         @PathVariable authorId: UUID,
         @RequestParam(defaultValue = "1") page: Int,
-        @RequestParam(defaultValue = "10") pageSize: Int
+        @RequestParam(defaultValue = "10") pageSize: Int,
     ): ResponseEntity<PublicationListResponse> {
         val authorPublications = getPublicationUseCase.getByAuthorId(authorId)
 
@@ -90,21 +91,22 @@ class PublicationController(
         val end = minOf(start + pageSize, authorPublications.size)
         val pagePublications = authorPublications.subList(start.coerceAtLeast(0), end)
 
-        val response = PublicationListResponse.fromDomain(
-            publications = pagePublications,
-            page = page,
-            pageSize = pageSize
-        )
+        val response =
+            PublicationListResponse.fromDomain(
+                publications = pagePublications,
+                page = page,
+                pageSize = pageSize,
+            )
 
         return ResponseEntity.ok(response)
     }
 
     @RequestMapping(
         method = [RequestMethod.HEAD],
-        value = ["/{id}"]
+        value = ["/{id}"],
     )
     fun checkPublicationExists(
-        @PathVariable id: UUID
+        @PathVariable id: UUID,
     ): ResponseEntity<Void> {
         val exists = getPublicationUseCase.existsById(id)
 
@@ -118,7 +120,7 @@ class PublicationController(
     @PutMapping("/{id}")
     fun updatePublication(
         @PathVariable id: UUID,
-        @Valid @RequestBody request: UpdatePublicationRequest
+        @Valid @RequestBody request: UpdatePublicationRequest,
     ): ResponseEntity<PublicationResponse> {
         val command = request.toCommand(id)
         val publication = updatePublicationUseCase.updatePublication(command)
@@ -129,7 +131,7 @@ class PublicationController(
     @PatchMapping("/{id}")
     fun updatePublicationPartial(
         @PathVariable id: UUID,
-        @Valid @RequestBody request: UpdatePublicationRequest
+        @Valid @RequestBody request: UpdatePublicationRequest,
     ): ResponseEntity<PublicationResponse> {
         val command = request.toCommand(id)
         val publication = updatePublicationUseCase.updatePublication(command)
@@ -140,10 +142,10 @@ class PublicationController(
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     fun deletePublication(
-        @PathVariable id: UUID
+        @PathVariable id: UUID,
     ): ResponseEntity<Void> {
         deletePublicationUseCase.deletePublication(
-            DeletePublicationCommand(id = id)
+            DeletePublicationCommand(id = id),
         )
         return ResponseEntity
             .status(HttpStatus.NO_CONTENT)
@@ -156,25 +158,33 @@ class PublicationController(
         @RequestParam(required = false) descriptionContains: String?,
         @RequestParam(required = false) demoId: UUID?,
         @RequestParam(defaultValue = "1") page: Int,
-        @RequestParam(defaultValue = "20") pageSize: Int
+        @RequestParam(defaultValue = "20") pageSize: Int,
     ): ResponseEntity<PublicationListResponse> {
         val allPublications = getPublicationUseCase.getAll()
 
-        val filtered = allPublications.filter { publication ->
-            (nameContains == null || publication.name.contains(nameContains, ignoreCase = true)) &&
-                (descriptionContains == null || publication.description.contains(descriptionContains, ignoreCase = true)) &&
-                (demoId == null || publication.demoId == demoId)
-        }
+        val filtered =
+            allPublications.filter { publication ->
+                (nameContains == null || publication.name.contains(nameContains, ignoreCase = true)) &&
+                    (
+                        descriptionContains == null ||
+                            publication.description.contains(
+                                descriptionContains,
+                                ignoreCase = true,
+                            )
+                    ) &&
+                    (demoId == null || publication.demoId == demoId)
+            }
 
         val start = (page - 1) * pageSize
         val end = minOf(start + pageSize, filtered.size)
         val pagePublications = filtered.subList(start.coerceAtLeast(0), end)
 
-        val response = PublicationListResponse.fromDomain(
-            publications = pagePublications,
-            page = page,
-            pageSize = pageSize
-        )
+        val response =
+            PublicationListResponse.fromDomain(
+                publications = pagePublications,
+                page = page,
+                pageSize = pageSize,
+            )
 
         return ResponseEntity.ok(response)
     }

@@ -8,5 +8,5 @@ data class AuthorDto(
 )
 
 data class UpdateAuthorRequest(
-    var userId: UUID = UUID.randomUUID()
+    var userId: UUID = UUID.randomUUID(),
 )

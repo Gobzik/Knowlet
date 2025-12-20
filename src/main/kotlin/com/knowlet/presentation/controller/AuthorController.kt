@@ -5,8 +5,8 @@ import com.knowlet.presentation.dto.AuthorDto
 import com.knowlet.presentation.dto.UpdateAuthorRequest
 import com.knowlet.presentation.mapper.AuthorPresentationMapper
 import org.springframework.http.HttpStatus
-import java.util.UUID
 import org.springframework.web.bind.annotation.*
+import java.util.UUID
 
 @RestController
 @RequestMapping("/authors")
@@ -32,14 +32,17 @@ class AuthorController(
     @PutMapping("/{id}")
     fun update(
         @PathVariable id: UUID,
-        @RequestBody request: UpdateAuthorRequest): AuthorDto =
+        @RequestBody request: UpdateAuthorRequest,
+    ): AuthorDto =
         AuthorPresentationMapper.toDto(
-            authorUseCase.updateAuthor(id, request.userId)
+            authorUseCase.updateAuthor(id, request.userId),
         )
 
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    fun delete(@PathVariable id: UUID) {
+    fun delete(
+        @PathVariable id: UUID,
+    ) {
         authorUseCase.deleteAuthor(id)
     }
 }

@@ -6,7 +6,8 @@ import org.springframework.stereotype.Repository
 import java.util.UUID
 
 @Repository
-interface DemoEntityJpaRepository: JpaRepository<DemoJpaEntity, UUID> {
+interface DemoEntityJpaRepository : JpaRepository<DemoJpaEntity, UUID> {
     fun findByDemoPath(demoPath: String): DemoJpaEntity?
+
     fun existsByDemoPath(demoPath: String): Boolean
 }

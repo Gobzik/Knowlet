@@ -1,13 +1,13 @@
 package com.knowlet.infrastructure.persistence.mapper
 
-import com.knowlet.domain.model.DemoEntity
+import com.knowlet.domain.model.Demo
 import com.knowlet.infrastructure.persistence.entity.DemoJpaEntity
 import org.springframework.stereotype.Component
 
 @Component
-class DemoEntityMapper {
-    fun toDomain(jpaEntity: DemoJpaEntity): DemoEntity {
-        return DemoEntity(
+class DemoMapper {
+    fun toDomain(jpaEntity: DemoJpaEntity): Demo =
+        Demo(
             id = jpaEntity.id,
             description = jpaEntity.description,
             longDescription = jpaEntity.longDescription,
@@ -17,10 +17,9 @@ class DemoEntityMapper {
             updatedAt = jpaEntity.updatedAt,
             deletedAt = jpaEntity.deletedAt,
         )
-    }
 
-    fun toJpa(domainEntity: DemoEntity): DemoJpaEntity {
-        return DemoJpaEntity(
+    fun toJpa(domainEntity: Demo): DemoJpaEntity =
+        DemoJpaEntity(
             id = domainEntity.id,
             description = domainEntity.description,
             longDescription = domainEntity.longDescription,
@@ -30,5 +29,4 @@ class DemoEntityMapper {
             updatedAt = domainEntity.updatedAt,
             deletedAt = domainEntity.deletedAt,
         )
-    }
 }
