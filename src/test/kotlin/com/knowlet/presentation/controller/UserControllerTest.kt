@@ -2,6 +2,7 @@ package com.knowlet.presentation.controller
 
 import com.fasterxml.jackson.databind.ObjectMapper
 import com.knowlet.application.port.input.UserUseCase
+import com.knowlet.domain.exception.EntityNotFoundException
 import com.knowlet.domain.model.User
 import com.knowlet.presentation.dto.CreateUserRequestDto
 import com.knowlet.presentation.dto.UpdateUserRequestDto
@@ -164,7 +165,7 @@ class UserControllerTest {
                 phone = "+0987654321",
             )
 
-        every { userUseCase.updateUser(userId, any()) } throws NoSuchElementException()
+        every { userUseCase.updateUser(userId, any()) } throws EntityNotFoundException("User not found")
 
         mockMvc
             .put("/api/v1/users/$userId") {
@@ -189,7 +190,7 @@ class UserControllerTest {
     @Test
     fun `deleteUser should return 404 when user not found`() {
         val userId = UUID.randomUUID()
-        every { userUseCase.deleteUser(userId) } throws NoSuchElementException()
+        every { userUseCase.deleteUser(userId) } throws EntityNotFoundException("User not found")
 
         mockMvc
             .delete("/api/v1/users/$userId") {

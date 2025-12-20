@@ -2,6 +2,7 @@ package com.knowlet.application.service
 
 import com.knowlet.application.port.input.UserUseCase
 import com.knowlet.application.port.output.UserRepositoryPort
+import com.knowlet.domain.exception.EntityNotFoundException
 import com.knowlet.domain.model.User
 import io.mockk.every
 import io.mockk.mockk
@@ -148,7 +149,7 @@ class UserServiceTest {
 
         every { userRepository.findById(userId) } returns null
 
-        assertThrows<NoSuchElementException> {
+        assertThrows<EntityNotFoundException> {
             userService.updateUser(userId, command)
         }
     }
@@ -183,7 +184,7 @@ class UserServiceTest {
 
         every { userRepository.findById(userId) } returns null
 
-        assertThrows<NoSuchElementException> {
+        assertThrows<EntityNotFoundException> {
             userService.deleteUser(userId)
         }
     }
