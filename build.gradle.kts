@@ -76,6 +76,7 @@ dependencies {
     testImplementation(libs.bundles.test.essentials)
     testImplementation(libs.testcontainers.junit.jupiter)
     testImplementation(libs.testcontainers.postgresql)
+    testImplementation(libs.spring.boot.starter.test) // For security test
 }
 
 // Kotlin Compiler Options
