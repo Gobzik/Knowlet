@@ -104,6 +104,43 @@ services:
         target: /var/lib/pgadmin
         read_only: false
 
+  rabbitmq:
+    image: docker.io/rabbitmq:4-management-alpine
+    env_file:
+      - path: ./infrastructure/configs/rabbitmq/.env.template
+        required: true
+      - path: ./infrastructure/configs/rabbitmq/.env
+        required: false
+    healthcheck:
+      test: [ "CMD", "rabbitmq-diagnostics", "ping" ]
+      interval: 10s
+      timeout: 5s
+      start_period: 5s
+      start_interval: 2s
+      retries: 5
+    ports:
+      - name: amqp
+        target: 5672
+        published: 13443
+        host_ip: 127.0.0.1
+        protocol: tcp
+      - name: management
+        target: 15672
+        published: 13444
+        host_ip: 127.0.0.1
+        protocol: tcp
+    networks:
+      - default
+    profiles:
+      - messaging
+    restart: unless-stopped
+    shm_size: 4mb
+    volumes:
+      - type: volume
+        source: rabbitmq_data
+        target: /var/lib/rabbitmq
+        read_only: false
+
 
 networks:
   default:
@@ -118,6 +155,7 @@ networks:
 volumes:
   postgres_data:
   pgadmin_data:
+  rabbitmq_data:
 
 
 configs:
