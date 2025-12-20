@@ -12,7 +12,7 @@ postgresql = "42.7.1"
 # Testing
 junit = "5.11.3"
 mockk = "1.13.14"
-assertj = "3.26.1"
+assertj = "3.25.3"
 testcontainers = "1.20.2"
 
 # Code Quality
