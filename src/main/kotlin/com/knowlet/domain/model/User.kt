@@ -1,5 +1,6 @@
 package com.knowlet.domain.model
 
+import kotlin.jvm.JvmName
 import org.springframework.security.core.GrantedAuthority
 import org.springframework.security.core.userdetails.UserDetails
 import java.time.LocalDate
@@ -7,7 +8,7 @@ import java.time.LocalDateTime
 import java.util.*
 
 data class User(
-    val username: String,
+    @get:JvmName("getUsernameValue") val username: String,
     val firstName: String,
     val lastName: String,
     val email: String,
@@ -32,4 +33,12 @@ data class User(
     }
 
     override fun getUsername(): String = username
+
+    override fun isAccountNonExpired(): Boolean = true
+
+    override fun isAccountNonLocked(): Boolean = true
+
+    override fun isCredentialsNonExpired(): Boolean = true
+
+    override fun isEnabled(): Boolean = true
 }
