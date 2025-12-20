@@ -6,20 +6,6 @@ import org.springframework.stereotype.Component
 
 @Component
 class UserMapper {
-    fun toDomain(entity: UserJpaEntity): User =
-        User(
-            id = entity.id,
-            createdAt = entity.createdAt,
-            deletedAt = entity.deletedAt,
-            username = entity.username,
-            firstName = entity.firstName,
-            lastName = entity.lastName,
-            email = entity.email,
-            phone = entity.phone,
-            birthday = entity.birthday,
-            lastSeen = entity.lastSeen,
-        )
-
     fun toDomain(entity: UserJpaEntity): User = User(
         id = entity.id,
         createdAt = entity.createdAt,
