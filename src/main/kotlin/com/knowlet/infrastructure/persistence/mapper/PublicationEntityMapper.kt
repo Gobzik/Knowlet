@@ -14,6 +14,8 @@ class PublicationEntityMapper {
             authorId = jpaEntity.authorId,
             demoId = jpaEntity.demoId,
             createdAt = jpaEntity.createdAt,
+            updatedAt = jpaEntity.createdAt,
+            deletedAt = jpaEntity.deletedAt
         )
     }
 
@@ -25,6 +27,7 @@ class PublicationEntityMapper {
             authorId = domainEntity.authorId,
             demoId = domainEntity.demoId,
             createdAt = domainEntity.createdAt,
+            deletedAt = domainEntity.deletedAt
         )
     }
 }

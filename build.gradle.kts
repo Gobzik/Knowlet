@@ -64,7 +64,9 @@ dependencies {
     developmentOnly(libs.spring.boot.devtools)
 
     // Testing
-    testImplementation(libs.bundles.test.essentials)
+    testImplementation(libs.bundles.test.essentials) {
+        exclude(group = "org.assertj", module = "assertj-core")
+    }
     testImplementation(libs.testcontainers.junit.jupiter)
     testImplementation(libs.testcontainers.postgresql)
 }
