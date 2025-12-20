@@ -5,7 +5,9 @@ import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule
 import com.fasterxml.jackson.module.kotlin.jacksonObjectMapper
 import com.knowlet.application.port.input.CreateDemoUseCase
 import com.knowlet.application.port.input.DeleteDemoUseCase
+import com.knowlet.application.port.input.GenerateDemoUseCase
 import com.knowlet.application.port.input.GetDemoUseCase
+import com.knowlet.application.service.DemoUrlService
 import com.knowlet.domain.exception.EntityNotFoundException
 import com.knowlet.domain.model.Demo
 import com.knowlet.presentation.dto.CreateDemoRequest
@@ -29,6 +31,8 @@ class DemoControllerTest {
     private val createDemoUseCase: CreateDemoUseCase = mockk()
     private val getDemoUseCase: GetDemoUseCase = mockk()
     private val deleteDemoUseCase: DeleteDemoUseCase = mockk()
+    private val generateDemoUseCase: GenerateDemoUseCase = mockk()
+    private val demoUrlService: DemoUrlService = mockk()
     private val objectMapper: ObjectMapper =
         jacksonObjectMapper().apply {
             registerModule(JavaTimeModule())
@@ -42,12 +46,18 @@ class DemoControllerTest {
                 createDemoUseCase,
                 getDemoUseCase,
                 deleteDemoUseCase,
+                generateDemoUseCase,
+                demoUrlService,
             )
         mockMvc =
             MockMvcBuilders
                 .standaloneSetup(controller)
                 .setControllerAdvice(GlobalExceptionHandler())
                 .build()
+
+        // Default stubs for URL enrichment to return the original entities
+        every { demoUrlService.getDemoWithUrl(any()) } answers { firstArg() }
+        every { demoUrlService.getDemosWithUrls(any()) } answers { firstArg() }
     }
 
     @Nested
@@ -130,6 +140,7 @@ class DemoControllerTest {
                 )
 
             every { getDemoUseCase.getById(id) } returns entity
+            every { demoUrlService.getDemoWithUrl(entity) } returns entity
 
             mockMvc
                 .perform(get("/api/v1/demo-entities/$id"))
@@ -173,6 +184,7 @@ class DemoControllerTest {
                 )
 
             every { getDemoUseCase.getByDemoPath(demoPath) } returns entity
+            every { demoUrlService.getDemoWithUrl(entity) } returns entity
 
             mockMvc
                 .perform(get("/api/v1/demo-entities/path/$demoPath"))
@@ -207,6 +219,7 @@ class DemoControllerTest {
                 )
 
             every { getDemoUseCase.getAll() } returns entities
+            every { demoUrlService.getDemosWithUrls(any()) } answers { firstArg<List<Demo>>() }
 
             mockMvc
                 .perform(get("/api/v1/demo-entities?page=1&pageSize=10"))
@@ -221,6 +234,7 @@ class DemoControllerTest {
         @Test
         fun `should use default pagination parameters`() {
             every { getDemoUseCase.getAll() } returns emptyList()
+            every { demoUrlService.getDemosWithUrls(any()) } answers { firstArg<List<Demo>>() }
 
             mockMvc
                 .perform(get("/api/v1/demo-entities"))
@@ -286,6 +300,7 @@ class DemoControllerTest {
                 )
 
             every { getDemoUseCase.getAll() } returns listOf(entity)
+            every { demoUrlService.getDemosWithUrls(any()) } answers { firstArg<List<Demo>>() }
 
             mockMvc
                 .perform(get("/api/v1/demo-entities/search?descriptionContains=Test"))
@@ -308,6 +323,7 @@ class DemoControllerTest {
                 )
 
             every { getDemoUseCase.getAll() } returns listOf(entity)
+            every { demoUrlService.getDemosWithUrls(any()) } answers { firstArg<List<Demo>>() }
 
             mockMvc
                 .perform(get("/api/v1/demo-entities/search?authIntegrated=true"))
@@ -319,6 +335,7 @@ class DemoControllerTest {
         @Test
         fun `should use default pagination for search`() {
             every { getDemoUseCase.getAll() } returns emptyList()
+            every { demoUrlService.getDemosWithUrls(any()) } answers { firstArg<List<Demo>>() }
 
             mockMvc
                 .perform(get("/api/v1/demo-entities/search"))
@@ -333,13 +350,14 @@ class DemoControllerTest {
         @Test
         fun `should generate demo`() {
             val request = GenerateDemoRequest(description = "Test Generation")
+            every { generateDemoUseCase.generateDemo(any()) } returns Unit
 
             mockMvc
                 .perform(
                     post("/api/v1/demo-entities/generate")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(request)),
-                ).andExpect(status().isNoContent)
+                ).andExpect(status().isAccepted)
         }
     }
 }

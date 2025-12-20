@@ -2,7 +2,9 @@ package com.knowlet.presentation.controller
 
 import com.knowlet.application.port.input.CreateDemoUseCase
 import com.knowlet.application.port.input.DeleteDemoUseCase
+import com.knowlet.application.port.input.GenerateDemoUseCase
 import com.knowlet.application.port.input.GetDemoUseCase
+import com.knowlet.application.service.DemoUrlService
 import com.knowlet.presentation.dto.CreateDemoRequest
 import com.knowlet.presentation.dto.DemoListResponse
 import com.knowlet.presentation.dto.DemoResponse
@@ -28,6 +30,8 @@ class DemoController(
     private val createDemoUseCase: CreateDemoUseCase,
     private val getDemoUseCase: GetDemoUseCase,
     private val deleteDemoUseCase: DeleteDemoUseCase,
+    private val generateDemoUseCase: GenerateDemoUseCase,
+    private val demoUrlService: DemoUrlService,
 ) {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
@@ -49,7 +53,8 @@ class DemoController(
         @PathVariable id: UUID,
     ): ResponseEntity<DemoResponse> {
         val demoEntity = getDemoUseCase.getById(id)
-        val response = DemoResponse.fromDomain(demoEntity)
+        val demoWithUrl = demoUrlService.getDemoWithUrl(demoEntity)
+        val response = DemoResponse.fromDomain(demoWithUrl)
 
         return ResponseEntity.ok(response)
     }
@@ -59,7 +64,8 @@ class DemoController(
         @PathVariable demoPath: String,
     ): ResponseEntity<DemoResponse> {
         val demoEntity = getDemoUseCase.getByDemoPath(demoPath)
-        val response = DemoResponse.fromDomain(demoEntity)
+        val demoWithUrl = demoUrlService.getDemoWithUrl(demoEntity)
+        val response = DemoResponse.fromDomain(demoWithUrl)
 
         return ResponseEntity.ok(response)
     }
@@ -74,10 +80,11 @@ class DemoController(
         val start = (page - 1) * pageSize
         val end = minOf(start + pageSize, allEntities.size)
         val pageEntities = allEntities.subList(start.coerceAtLeast(0), end)
+        val entitiesWithUrls = demoUrlService.getDemosWithUrls(pageEntities)
 
         val response =
             DemoListResponse.fromDomain(
-                entities = pageEntities,
+                entities = entitiesWithUrls,
                 page = page,
                 pageSize = pageSize,
             )
@@ -131,10 +138,11 @@ class DemoController(
         val start = (page - 1) * pageSize
         val end = minOf(start + pageSize, filtered.size)
         val pageEntities = filtered.subList(start.coerceAtLeast(0), end)
+        val entitiesWithUrls = demoUrlService.getDemosWithUrls(pageEntities)
 
         val response =
             DemoListResponse.fromDomain(
-                entities = pageEntities,
+                entities = entitiesWithUrls,
                 page = page,
                 pageSize = pageSize,
             )
@@ -146,7 +154,7 @@ class DemoController(
     fun generateDemo(
         @RequestBody request: GenerateDemoRequest,
     ): ResponseEntity<Void> {
-        println("Demo generation requested ${request.description}")
-        return ResponseEntity.status(HttpStatus.NO_CONTENT).build()
+        generateDemoUseCase.generateDemo(request.description)
+        return ResponseEntity.status(HttpStatus.ACCEPTED).build()
     }
 }

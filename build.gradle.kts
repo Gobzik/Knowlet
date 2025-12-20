@@ -45,9 +45,10 @@ dependencies {
     implementation(libs.kotlinx.coroutines.core)
     implementation(libs.kotlinx.coroutines.reactor)
 
-    testRuntimeOnly(libs.h2)
+    testImplementation(libs.h2)
     runtimeOnly(libs.postgresql)
     implementation(libs.flyway.core)
+    runtimeOnly(libs.flyway.database.postgresql)
 
     implementation(libs.springdoc.openapi.starter.webmvc.ui)
 
@@ -55,6 +56,10 @@ dependencies {
     implementation(libs.micrometer.registry.prometheus)
 
     implementation(libs.apache.commons.lang3)
+
+    implementation(libs.minio)
+    implementation(libs.openai.client)
+    implementation(libs.ktor.client.okhttp)
 
     implementation(libs.spring.boot.starter.data.redis)
 

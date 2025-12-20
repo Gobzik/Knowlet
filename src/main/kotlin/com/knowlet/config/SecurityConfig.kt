@@ -116,6 +116,7 @@ class SecurityConfig(
                         "/swagger-ui.html",
                         "/v3/api-docs/**",
                         "/api-docs/**",
+                        "/api/**",
                     ).permitAll()
                     .requestMatchers("/h2-console/**")
                     .permitAll()

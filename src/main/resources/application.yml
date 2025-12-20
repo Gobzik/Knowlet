@@ -17,6 +17,16 @@ application:
       refresh-token:
         expiration: 604800000
 
+  minio:
+    endpoint: http://localhost:8005
+    access-key: admin
+    secret-key: password
+    bucket-name: knowlet
+
+  openai:
+    api-key: ${OPENAI_API_KEY:}
+    model: gpt-5-mini
+
   jpa:
     open-in-view: false
     show-sql: false

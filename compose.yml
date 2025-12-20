@@ -10,6 +10,10 @@ services:
         restart: false
         condition: service_healthy
         required: true
+      minio:
+        restart: false
+        condition: service_healthy
+        required: true
     env_file:
       - path: ./infrastructure/configs/backend/.env.template
         required: true
@@ -35,7 +39,7 @@ services:
     shm_size: 4mb
 
   postgres:
-    image: docker.io/postgres:18-alpine
+    image: docker.io/postgres:17-alpine
     configs:
       - source: postgres_config
         target: /etc/postgresql/postgresql.conf
@@ -141,6 +145,60 @@ services:
         target: /var/lib/rabbitmq
         read_only: false
 
+  minio-init:
+    image: docker.io/minio/minio:RELEASE.2025-09-07T16-13-09Z
+    entrypoint: >
+      /bin/sh -c "
+      sleep 5;
+      /usr/bin/mc alias set minio http://minio:9000 admin password;
+      /usr/bin/mc mb minio/knowlet;
+      exit 0;
+      "
+    env_file:
+      - path: ./infrastructure/configs/minio/.env.template
+        required: true
+      - path: ./infrastructure/configs/minio/.env
+        required: false
+    restart: no
+    volumes:
+      - type: volume
+        source: minio_data
+        target: /data
+
+  minio:
+    image: docker.io/minio/minio:RELEASE.2025-09-07T16-13-09Z
+    command: server --console-address ":9001"
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 1m30s
+      timeout: 5s
+      start_period: 5s
+      start_interval: 2s
+      retries: 5
+    env_file:
+      - path: ./infrastructure/configs/minio/.env.template
+        required: true
+      - path: ./infrastructure/configs/minio/.env
+        required: false
+    ports:
+      - name: api
+        target: 9000
+        published: 8005
+        host_ip: 127.0.0.1
+        protocol: tcp
+        app_protocol: http
+      - name: console
+        target: 9001
+        published: 8006
+        host_ip: 127.0.0.1
+        protocol: tcp
+        app_protocol: http
+    restart: unless-stopped
+    volumes:
+      - type: volume
+        source: minio_data
+        target: /data
+
 
 networks:
   default:
@@ -153,9 +211,10 @@ networks:
 
 
 volumes:
-  postgres_data:
+  data:
   pgadmin_data:
   rabbitmq_data:
+  minio_data:
 
 
 configs:
