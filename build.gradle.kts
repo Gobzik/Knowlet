@@ -72,8 +72,8 @@ tasks.withType<KotlinCompile> {
             listOf(
                 "-Xjsr305=strict",
                 "-Xjvm-default=all",
-                "-Xopt-in=kotlin.RequiresOptIn",
-                "-Xopt-in=kotlin.ExperimentalStdlibApi",
+                "-opt-in=kotlin.RequiresOptIn",
+                "-opt-in=kotlin.ExperimentalStdlibApi",
             )
         jvmTarget = "21"
         allWarningsAsErrors = false
