@@ -3,8 +3,10 @@ package com.knowlet.presentation.controller
 import com.knowlet.application.port.input.AuthorUseCase
 import com.knowlet.presentation.dto.AuthorDto
 import com.knowlet.presentation.dto.UpdateAuthorRequest
+import com.knowlet.presentation.mapper.AuthorPresentationMapper
 import org.springframework.http.HttpStatus
 import java.util.UUID
+import org.springframework.web.bind.annotation.*
 
 @RestController
 @RequestMapping("/authors")

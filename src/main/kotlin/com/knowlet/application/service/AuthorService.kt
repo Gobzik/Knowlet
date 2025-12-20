@@ -22,12 +22,12 @@ class AuthorService(
 
     override fun getAuthorById(id: UUID): Author {
         return authorRepository.findById(id)
-            ?: throw DomainException("Author not found: $id")
+            ?: throw EntityNotFoundException("Author not found: $id")
     }
 
     override fun updateAuthor(id: UUID, userId: UUID): Author {
         val author = authorRepository.findById(id)
-        ?: throw DomainException("Author not found: $id")
+        ?: throw EntityNotFoundException("Author not found: $id")
         val updatedAuthor = author.updateUser(userId)
         return authorRepository.save(updatedAuthor)
     }
