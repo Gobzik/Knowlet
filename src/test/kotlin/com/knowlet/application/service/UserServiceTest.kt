@@ -307,12 +307,11 @@ class UserServiceTest {
         )
 
         every { userRepository.findById(userId) } returns deletedUser
-        // Note: save should NOT be called for already deleted users
 
         userService.deleteUser(userId)
 
         verify { userRepository.findById(userId) }
-        verify(exactly = 0) { userRepository.save(any()) } // Should not save already deleted user
+        verify(exactly = 0) { userRepository.save(any()) }
     }
 
     @Test

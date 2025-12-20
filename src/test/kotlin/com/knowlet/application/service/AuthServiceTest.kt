@@ -205,7 +205,7 @@ class AuthServiceTest {
 
         authService.login(request)
 
-        verify { userRepository.save(any()) } // Should save updated user with new lastSeen
+        verify { userRepository.save(any()) }
     }
 
     @Test
