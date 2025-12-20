@@ -1,0 +1,42 @@
+package com.knowlet.presentation.dto
+
+import com.fasterxml.jackson.annotation.JsonProperty
+import com.knowlet.domain.model.DemoEntity
+
+data class DemoEntityListResponse(
+
+    @param:JsonProperty("data")
+    val data: List<DemoEntityResponse>,
+
+    @param:JsonProperty("meta")
+    val meta: MetaData,
+) {
+    data class MetaData(
+        val total: Int,
+        val page: Int,
+        val perSize: Int = 20,
+        val hasMore: Boolean = false
+    )
+
+    companion object {
+
+        fun fromDomain(
+            entities: List<DemoEntity>,
+            page: Int = 1,
+            pageSize: Int = 20
+        ): DemoEntityListResponse {
+
+            val responses = entities.map { DemoEntityResponse.fromDomain(it) }
+
+            return DemoEntityListResponse(
+                data = responses,
+                meta = MetaData(
+                    total = entities.size,
+                    page = page,
+                    perSize = pageSize,
+                    hasMore = entities.isNotEmpty()
+                )
+            )
+        }
+    }
+}
