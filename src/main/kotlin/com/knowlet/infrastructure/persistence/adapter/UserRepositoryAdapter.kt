@@ -14,7 +14,7 @@ class UserRepositoryAdapter(
     private val mapper: UserMapper,
 ) : UserRepositoryPort {
     override fun save(user: User): User {
-        val entity = mapper.toEntity(user)
+        val entity = mapper.toJpa(user)
         val savedEntity = jpaRepository.save(entity)
         return mapper.toDomain(savedEntity)
     }
@@ -28,5 +28,7 @@ class UserRepositoryAdapter(
             mapper.toDomain(it)
         }
 
-    override fun findByEmail(email: String): User? = jpaRepository.findByEmail(email)?.let { mapper.toDomain(it) }
+    override fun findByEmail(email: String): User? {
+        return jpaRepository.findByEmail(email)?.let { mapper.toDomain(it) }
+    }
 }

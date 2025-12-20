@@ -29,10 +29,15 @@ repositories {
 
 dependencies {
     implementation(libs.spring.boot.starter.web)
+    implementation(libs.spring.boot.starter.security)
     implementation(libs.spring.boot.starter.data.jpa)
     implementation(libs.spring.boot.starter.validation)
     implementation(libs.spring.boot.starter.actuator)
     implementation(libs.spring.boot.starter.cache)
+
+    implementation(libs.jjwt.api)
+    runtimeOnly(libs.jjwt.impl)
+    runtimeOnly(libs.jjwt.jackson)
 
     implementation(libs.kotlin.reflect)
     implementation(libs.kotlin.stdlib.jdk8)
@@ -51,11 +56,14 @@ dependencies {
 
     implementation(libs.apache.commons.lang3)
 
+    implementation(libs.spring.boot.starter.data.redis)
+
     developmentOnly(libs.spring.boot.devtools)
 
     testImplementation(libs.bundles.test.essentials)
     testImplementation(libs.testcontainers.junit.jupiter)
     testImplementation(libs.testcontainers.postgresql)
+    testImplementation(libs.spring.boot.starter.test) // For security test
 }
 
 tasks.withType<KotlinCompile> {
