@@ -59,8 +59,6 @@ dependencies {
     implementation(libs.apache.commons.lang3)
 
     implementation(libs.minio)
-    implementation("software.amazon.awssdk:s3-presigner:2.20.107")
-    implementation("software.amazon.awssdk:auth:2.20.107")
     implementation(libs.openai.client)
     implementation(libs.ktor.client.okhttp)
 
