@@ -112,11 +112,10 @@ class SecurityConfig(
                     .requestMatchers("/api/v1/auth/**")
                     .permitAll()
                     .requestMatchers(
-                        "/swagger-ui/**",
-                        "/swagger-ui.html",
-                        "/v3/api-docs/**",
-                        "/api-docs/**",
-                        "/api/**",
+                        "/api/openapi",
+                        "/api/openapi/**",
+                        "/api/swagger-ui",
+                        "/api/swagger-ui/**",
                     ).permitAll()
                     .requestMatchers("/h2-console/**")
                     .permitAll()

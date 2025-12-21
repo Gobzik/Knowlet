@@ -33,7 +33,7 @@ services:
     ports:
       - name: http
         target: 8080
-        published: 13440
+        published: 13640
         host_ip: 127.0.0.1
         protocol: tcp
         app_protocol: http
@@ -96,7 +96,7 @@ services:
     ports:
       - name: web
         target: 80
-        published: 13442
+        published: 13641
         host_ip: 127.0.0.1
         protocol: tcp
         app_protocol: http
@@ -129,12 +129,12 @@ services:
     ports:
       - name: amqp
         target: 5672
-        published: 13443
+        published: 13642
         host_ip: 127.0.0.1
         protocol: tcp
       - name: management
         target: 15672
-        published: 13444
+        published: 13643
         host_ip: 127.0.0.1
         protocol: tcp
     networks:
@@ -187,13 +187,13 @@ services:
     ports:
       - name: api
         target: 9000
-        published: 8005
+        published: 13644
         host_ip: 127.0.0.1
         protocol: tcp
         app_protocol: http
       - name: console
         target: 9001
-        published: 8006
+        published: 13645
         host_ip: 127.0.0.1
         protocol: tcp
         app_protocol: http
