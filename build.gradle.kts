@@ -1,3 +1,4 @@
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 import org.springframework.boot.gradle.tasks.bundling.BootJar
 
@@ -58,6 +59,8 @@ dependencies {
     implementation(libs.apache.commons.lang3)
 
     implementation(libs.minio)
+    implementation("software.amazon.awssdk:s3-presigner:2.20.107")
+    implementation("software.amazon.awssdk:auth:2.20.107")
     implementation(libs.openai.client)
     implementation(libs.ktor.client.okhttp)
 
@@ -72,16 +75,17 @@ dependencies {
 }
 
 tasks.withType<KotlinCompile> {
-    kotlinOptions {
-        freeCompilerArgs =
+    compilerOptions {
+        freeCompilerArgs.set(
             listOf(
                 "-Xjsr305=strict",
                 "-Xjvm-default=all",
                 "-opt-in=kotlin.RequiresOptIn",
                 "-opt-in=kotlin.ExperimentalStdlibApi",
             )
-        jvmTarget = "21"
-        allWarningsAsErrors = false
+        )
+        jvmTarget.set(JvmTarget.JVM_21)
+        allWarningsAsErrors.set(false)
     }
 }
 
