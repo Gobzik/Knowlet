@@ -80,7 +80,7 @@ tasks.withType<KotlinCompile> {
                 "-Xjvm-default=all",
                 "-opt-in=kotlin.RequiresOptIn",
                 "-opt-in=kotlin.ExperimentalStdlibApi",
-            )
+            ),
         )
         jvmTarget.set(JvmTarget.JVM_21)
         allWarningsAsErrors.set(false)

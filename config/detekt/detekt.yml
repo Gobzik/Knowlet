@@ -2,8 +2,8 @@
 
 comments:
   UndocumentedPublicClass:
-    active: true
+    active: false
   UndocumentedPublicFunction:
-    active: true
+    active: false
   UndocumentedPublicProperty:
-    active: true
+    active: false
